@@ -31,9 +31,18 @@ Além do diretório de plataformas, o site inclui um catálogo com **25.728 skil
 - **Índice compacto da página:** [data/skills-index.json](data/skills-index.json)
 - **CSV:** [data/skills.csv](data/skills.csv)
 
+| Fonte | Registros brutos |
+|---|---:|
+| **skills.sh** | 19.946 |
+| **Skillstore** | 7.951 |
+| **ClaudSkills** | 1.003 |
+| **mdskills.ai** | 753 |
+
+**Acesso no catálogo:** **25.728** grátis.
+
 | Categoria | Skills |
 |---|---:|
-| **Desenvolvimento** | 20133 |
+| **Desenvolvimento** | 20.133 |
 | **Produtividade** | 847 |
 | **Dados** | 762 |
 | **Pesquisa** | 646 |
@@ -226,4 +235,4 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 
 ---
 
-_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 13/12/2026._
+_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 12/12/2026._

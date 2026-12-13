@@ -138,12 +138,26 @@ def main() -> None:
         add(f"- **Índice compacto da página:** [data/skills-index.json](data/skills-index.json)")
         add(f"- **CSV:** [data/skills.csv](data/skills.csv)")
         add("")
+        fontes = report.get("por_plataforma_origem") or {}
+        if fontes:
+            add("| Fonte | Registros brutos |")
+            add("|---|---:|")
+            for fonte, count in fontes.items():
+                add(f"| **{md(fonte)}** | {num(count)} |")
+            add("")
+        acessos_catalogo = report.get("acesso") or {}
+        if acessos_catalogo:
+            resumo = " · ".join(
+                f"**{num(count)}** {nome.lower()}" for nome, count in acessos_catalogo.items()
+            )
+            add(f"**Acesso no catálogo:** {resumo}.")
+            add("")
         cats = report.get("categorias") or {}
         if cats:
             add("| Categoria | Skills |")
             add("|---|---:|")
             for cat, count in list(cats.items())[:12]:
-                add(f"| **{md(cat)}** | {count} |")
+                add(f"| **{md(cat)}** | {num(count)} |")
             add("")
         add(
             "**Acesso pago:** quando uma plataforma marca uma skill como paga, o importador "
