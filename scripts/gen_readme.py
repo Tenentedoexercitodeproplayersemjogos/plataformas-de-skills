@@ -78,6 +78,7 @@ def main() -> None:
     add("")
     add(f"🌐 **Site com busca e filtros:** {SITE}")
     add(f"📚 **Catálogo de skills importadas:** {SITE}skills.html")
+    add(f"🗂️ **Diretório de skills (centenas de milhares):** {SITE}diretorio.html")
     add("")
     add(
         "⚠️ **Skill pode executar scripts.** Leia o `SKILL.md`, a pasta `scripts/` e as "
@@ -174,6 +175,36 @@ def main() -> None:
             "permanece como **Pago**."
         )
         add("")
+    dir_report_path = ROOT / "data" / "directory-report.json"
+    if dir_report_path.exists():
+        try:
+            dir_report = json.loads(dir_report_path.read_text(encoding="utf-8"))
+        except Exception:
+            dir_report = None
+        if dir_report:
+            add("## Diretório de skills (leve)")
+            add("")
+            add(
+                f"O site também tem um diretório leve com **{num(dir_report.get('total', 0))} "
+                f"skills únicas** do Skills Directory. Foram **{num(dir_report.get('brutos', 0))} "
+                f"registros brutos**; removemos **{num(dir_report.get('ignorados_duplicados', 0))} "
+                "duplicatas** (slug, autor + nome e nome + descrição), inclusive contra o catálogo rico."
+            )
+            add("")
+            add(f"- **Diretório com busca por letra:** {SITE}diretorio.html")
+            add("- **Manifesto e shards:** [data/directory/manifest.json](data/directory/manifest.json)")
+            add("- **Relatório:** [data/directory-report.json](data/directory-report.json)")
+            add(
+                f"- **Índice de busca:** [data/directory/search.json](data/directory/search.json) "
+                f"({dir_report.get('tamanho_busca_mb', 0)} MB no disco; compactado na transferência)"
+            )
+            add("")
+            add(
+                "As skills do diretório são registros leves: nome, descrição curta, autor, "
+                "categoria estimada e nota de segurança. O acesso individual não foi verificado; "
+                "o link leva à ficha original."
+            )
+            add("")
     add("## Por categoria")
     add("")
     add("| Categoria | Plataformas | Exemplos | Filtro |")
@@ -267,6 +298,7 @@ def main() -> None:
     add("")
     add(f"- **Site completo, com busca e filtros:** {SITE}")
     add(f"- **Catálogo de skills importadas:** {SITE}skills.html")
+    add(f"- **Diretório de skills (centenas de milhares):** {SITE}diretorio.html")
     add(f"- **CSV:** [plataformas.csv](plataformas.csv)")
     add(f"- **JSON:** [plataformas.json](plataformas.json)")
     add("- **Status dos links:** [status.json](status.json)")

@@ -4,6 +4,7 @@ Diretório com **58 plataformas** para descobrir, instalar e publicar **Agent Sk
 
 🌐 **Site com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/
 📚 **Catálogo de skills importadas:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
+🗂️ **Diretório de skills (centenas de milhares):** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/diretorio.html
 
 ⚠️ **Skill pode executar scripts.** Leia o `SKILL.md`, a pasta `scripts/` e as referências antes de instalar. Selos de auditoria são informados pelas próprias plataformas e não garantem segurança. Contagens mudam sem aviso — confira na fonte.
 
@@ -58,6 +59,17 @@ Além do diretório de plataformas, o site inclui um catálogo com **25.728 skil
 | **Engenharia** | 145 |
 
 **Acesso pago:** quando uma plataforma marca uma skill como paga, o importador consulta o repositório oficial no GitHub. Se o repositório for público, a skill é classificada como **Grátis no repo oficial** — a plataforma ainda pode cobrar por instalação, auditoria ou conveniência. Se o repositório não for público, permanece como **Pago**.
+
+## Diretório de skills (leve)
+
+O site também tem um diretório leve com **791.491 skills únicas** do Skills Directory. Foram **991.289 registros brutos**; removemos **199.798 duplicatas** (slug, autor + nome e nome + descrição), inclusive contra o catálogo rico.
+
+- **Diretório com busca por letra:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/diretorio.html
+- **Manifesto e shards:** [data/directory/manifest.json](data/directory/manifest.json)
+- **Relatório:** [data/directory-report.json](data/directory-report.json)
+- **Índice de busca:** [data/directory/search.json](data/directory/search.json) (64.0 MB no disco; compactado na transferência)
+
+As skills do diretório são registros leves: nome, descrição curta, autor, categoria estimada e nota de segurança. O acesso individual não foi verificado; o link leva à ficha original.
 
 ## Por categoria
 
@@ -221,6 +233,7 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 
 - **Site completo, com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/
 - **Catálogo de skills importadas:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
+- **Diretório de skills (centenas de milhares):** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/diretorio.html
 - **CSV:** [plataformas.csv](plataformas.csv)
 - **JSON:** [plataformas.json](plataformas.json)
 - **Status dos links:** [status.json](status.json)
@@ -237,4 +250,4 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 
 ---
 
-_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 12/12/2026._
+_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 13/12/2026._

@@ -198,13 +198,14 @@ function buildStats(){
     `<span class="stat"><b>${fmt(manifest.ignorados_duplicados)}</b> duplicatas removidas</span>`,
     `<span class="stat"><b>${fmt(manifest.autores)}</b> autores</span>`,
     `<span class="stat"><b>${fmt((manifest.shards || []).length)}</b> shards</span>`,
-    bus.bytes ? `<span class="stat"><b>${mb(bus.bytes)}</b> índice de busca</span>` : '',
+    bus.bytes ? `<span class="stat" title="Tamanho no disco; o servidor compacta na transferência"><b>${mb(bus.bytes)}</b> índice de busca</span>` : '',
   ].join('');
 }
 
 function buildLetters(){
   const total = (manifest.shards || []).reduce((acc, s) => acc + s.count, 0) || manifest.total;
-  const parts = [`<button type="button" data-letter="todas" class="all" title="Buscar em todas as letras">Todas <span class="count">${fmt(total)}</span></button>`];
+  const busMb = mb((manifest.busca || {}).bytes);
+  const parts = [`<button type="button" data-letter="todas" class="all" title="Buscar em todas as letras (carrega ${esc(busMb)} de índice)">Todas <span class="count">${fmt(total)}</span></button>`];
   for (const shard of manifest.shards || []){
     parts.push(`<button type="button" data-letter="${esc(shard.id)}" title="${esc(shard.label)}">${esc(shard.label)} <span class="count">${fmt(shard.count)}</span></button>`);
   }
