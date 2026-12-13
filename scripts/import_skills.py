@@ -117,6 +117,14 @@ CATEGORY_MAP = {
     "business & finance": "Negócios",
     "communication & collaboration": "Comunicação",
     "tools & utilities": "Ferramentas",
+    "office": "Produtividade",
+    "legal": "Jurídico",
+    "research & academic": "Pesquisa",
+    "finance & commerce": "Negócios",
+    "video & podcast": "Conteúdo",
+    "design & creative": "Design",
+    "git & workflow": "Git & Workflow",
+    "databases": "Dados",
 }
 
 
@@ -176,17 +184,42 @@ def repo_url(repo: str | None) -> str:
     return f"https://github.com/{repo}" if repo else ""
 
 
-def dedup_key(rec: dict[str, Any]) -> str:
+def url_key(url: str | None) -> str:
+    text = clean(url).lower()
+    text = re.sub(r"^https?://(www\.)?", "", text).rstrip("/")
+    text = re.sub(r"^(www\.)?mdskills\.ai/(?:zh|fr|de|es|pt|ja|ko|ar)/", "mdskills.ai/", text)
+    return "url::" + text
+
+
+def desc_signature(rec: dict[str, Any]) -> str | None:
+    """Assinatura nome + descrição para pegar cópias entre plataformas/repos."""
+    name = norm_name(rec.get("nome"))
+    desc = unicodedata.normalize("NFKD", clean(rec.get("descricao"))).encode("ascii", "ignore").decode().lower()
+    desc = re.sub(r"[^a-z0-9]+", " ", desc).strip()
+    if len(name) < 3 or len(desc) < 60:
+        return None
+    digest = hashlib.sha1(desc[:400].encode("utf-8")).hexdigest()[:16]
+    return f"sig::{name}::{digest}"
+
+
+def dedup_keys(rec: dict[str, Any]) -> list[str]:
+    keys: list[str] = []
     repo = canonical_repo(rec.get("repo"))
     name = norm_name(rec.get("nome"))
+    raw_path = clean(rec.get("caminho")).strip("/")
+    last = norm_name(raw_path.split("/")[-1]) if raw_path else ""
     if repo and name:
-        return f"{repo}::{name}"
-    path = norm_name(rec.get("caminho"))
-    if repo and path:
-        return f"{repo}::{path}"
+        keys.append(f"{repo}::{name}")
+    if repo and last and last != name:
+        keys.append(f"{repo}::path::{last}")
     if name and rec.get("autor"):
-        return f"autor::{norm_name(rec['autor'])}::{name}"
-    return "url::" + clean(rec.get("url")).lower()
+        keys.append(f"autor::{norm_name(rec['autor'])}::{name}")
+    sig = desc_signature(rec)
+    if sig:
+        keys.append(sig)
+    if rec.get("url"):
+        keys.append(url_key(rec.get("url")))
+    return list(dict.fromkeys(keys))
 
 
 def get(url: str, *, timeout: int = 30, retries: int = 3, **kwargs: Any) -> requests.Response | None:
@@ -309,51 +342,101 @@ def make_record(**kw: Any) -> dict[str, Any]:
 
 
 def dedupe(records: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    groups: dict[str, dict[str, Any]] = {}
-    duplicates = 0
-    for rec in records:
-        key = dedup_key(rec)
-        if key not in groups:
-            rec["_key"] = key
-            groups[key] = rec
-            continue
-        duplicates += 1
-        base = groups[key]
-        # descricao mais completa
-        if len(rec.get("descricao", "")) > len(base.get("descricao", "")):
-            base["descricao"] = rec["descricao"]
-        # repositorio / caminho
-        for field in ("repo", "caminho", "licenca", "risco", "atualizado"):
-            if not base.get(field) and rec.get(field):
-                base[field] = rec[field]
-        # categoria: prefere algo diferente de Geral/Outros
-        if base.get("categoria") in ("", "Geral", "Outros") and rec.get("categoria") not in ("", "Geral", "Outros"):
-            base["categoria"] = rec["categoria"]
-        # instalacoes: maior
-        if (rec.get("instalacoes") or 0) > (base.get("instalacoes") or 0):
-            base["instalacoes"] = rec["instalacoes"]
-        # instalacao / url fallback
-        if not base.get("instalacao") and rec.get("instalacao"):
-            base["instalacao"] = rec["instalacao"]
-        if not base.get("autor") and rec.get("autor"):
-            base["autor"] = rec["autor"]
-        # fontes
-        src = {"plataforma": rec.get("plataforma"), "url": rec.get("url")}
-        if src not in base["fontes"]:
-            base["fontes"].append(src)
-    out = []
-    for key, rec in groups.items():
-        rec["id"] = hashlib.sha1(key.encode("utf-8")).hexdigest()[:12]
-        rec["fontes"] = sorted({(f.get("plataforma"), f.get("url")) for f in rec["fontes"] if f.get("plataforma")})
-        rec["fontes"] = [{"plataforma": p, "url": u} for p, u in rec["fontes"]]
-        rec["plataformas"] = sorted({f["plataforma"] for f in rec["fontes"]} | {rec["plataforma"]})
-        rec.pop("_key", None)
-        out.append(rec)
+    """Agrupa duplicatas por repo+nome, autor+nome, URL e nome+descrição.
+
+    A união é transitiva: se A e B têm o mesmo repo/nome e B e C têm a mesma
+    descrição, os três viram um registro só. O registro com mais metadados
+    vira a base e as demais fontes são anexadas em `fontes`.
+    """
+    n = len(records)
+    parent = list(range(n))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    seen: dict[str, int] = {}
+    for i, rec in enumerate(records):
+        for key in dedup_keys(rec):
+            if key in seen:
+                union(seen[key], i)
+            else:
+                seen[key] = i
+
+    groups: dict[int, list[dict[str, Any]]] = {}
+    for i, rec in enumerate(records):
+        groups.setdefault(find(i), []).append(rec)
+
+    def score(rec: dict[str, Any]) -> tuple:
+        plat_rank = {"skills.sh": 6, "mdskills.ai": 5, "Skillstore": 4, "ClaudSkills": 3}
+        return (
+            1 if rec.get("repo") else 0,
+            min(len(rec.get("descricao") or ""), 300),
+            1 if rec.get("instalacoes") else 0,
+            1 if rec.get("licenca") else 0,
+            1 if rec.get("caminho") else 0,
+            plat_rank.get(rec.get("plataforma") or "", 0),
+        )
+
+    out: list[dict[str, Any]] = []
+    multi = 0
+    for members in groups.values():
+        members.sort(key=score, reverse=True)
+        base = dict(members[0])
+        member_urls = {url_key(m.get("url")) for m in members if m.get("url")}
+        base["fontes"] = []
+        plataformas: set[str] = set()
+        idiomas: set[str] = set()
+        for m in members:
+            if m.get("plataforma"):
+                plataformas.add(m["plataforma"])
+            for p in m.get("plataformas") or []:
+                if p:
+                    plataformas.add(p)
+            for idioma in m.get("idiomas") or []:
+                idiomas.add(idioma)
+            for f in m.get("fontes") or []:
+                if f.get("plataforma") and f not in base["fontes"]:
+                    base["fontes"].append(f)
+            src = {"plataforma": m.get("plataforma") or "", "url": m.get("url") or ""}
+            if src["plataforma"] and src not in base["fontes"]:
+                base["fontes"].append(src)
+            for field in ("repo", "caminho", "licenca", "risco", "atualizado", "autor", "instalacao"):
+                if not base.get(field) and m.get(field):
+                    base[field] = m[field]
+            if len(m.get("descricao") or "") > len(base.get("descricao") or ""):
+                base["descricao"] = m["descricao"]
+            if (m.get("instalacoes") or 0) > (base.get("instalacoes") or 0):
+                base["instalacoes"] = m["instalacoes"]
+            if base.get("categoria") in ("", "Geral", "Outros") and m.get("categoria") not in ("", "Geral", "Outros"):
+                base["categoria"] = m["categoria"]
+            if not base.get("acesso_verificado") and m.get("acesso_verificado"):
+                base["acesso_verificado"] = m["acesso_verificado"]
+                base["obs_acesso"] = m.get("obs_acesso") or ""
+        if len({u for u in member_urls}) > 1:
+            multi += 1
+        base["fontes"].sort(key=lambda f: (f["plataforma"], f["url"]))
+        base["plataformas"] = sorted(plataformas)
+        base["idiomas"] = sorted(idiomas) or ["Inglês"]
+        anchor = (base.get("repo") or "") + "::" + norm_name(base.get("nome")) + "::" + (base.get("url") or "")
+        base["id"] = hashlib.sha1(anchor.encode("utf-8")).hexdigest()[:12]
+        base.pop("_key", None)
+        out.append(base)
+
     out.sort(key=lambda x: (x["nome"].casefold(), x["autor"].casefold()))
     stats = {
-        "brutos": len(records),
+        "brutos": n,
         "unicos": len(out),
-        "duplicados_removidos": duplicates,
+        "duplicados_removidos": n - len(out),
+        "grupos_com_varias_fontes": multi,
+        "por_plataforma_origem": dict(Counter(r["plataforma"] for r in records).most_common()),
         "por_plataforma": dict(Counter(r["plataforma"] for r in out).most_common()),
     }
     return out, stats
@@ -432,6 +515,12 @@ def import_skills_sh(limit: int = 0, workers: int = 8) -> list[dict[str, Any]]:
         repo = parts[1] if len(parts) > 1 else ""
         skill = "/".join(parts[2:]) if len(parts) > 2 else clean(app.get("name"))
         installs = (app.get("interactionStatistic") or {}).get("userInteractionCount")
+        install = ""
+        m = re.search(r"npx skills add https://github\.com/[A-Za-z0-9_.\-/]+ --skill [A-Za-z0-9_.\-]+", html)
+        if m:
+            install = m.group(0)
+        elif owner and repo:
+            install = f"npx skills add {owner}/{repo}"
         return make_record(
             nome=app.get("name") or skill,
             descricao=app.get("description") or meta_description(html),
@@ -443,7 +532,7 @@ def import_skills_sh(limit: int = 0, workers: int = 8) -> list[dict[str, Any]]:
             categoria="Desenvolvimento",
             instalacoes=installs,
             acesso="Grátis",
-            instalacao=f"npx skills add {owner}/{repo}" if owner and repo else "",
+            instalacao=install,
             fontes=[{"plataforma": "skills.sh", "url": url}],
         )
 
@@ -627,26 +716,83 @@ def verify_access(rec: dict[str, Any]) -> None:
         rec["obs_acesso"] = f"Não foi possível consultar o repositório (HTTP {cached.get('status')})."
 
 
+def export_index(records: list[dict[str, Any]], stamp: str, stats: dict[str, Any]) -> None:
+    """Índice compacto para a página (arrays em vez de objetos repetidos)."""
+    campos = [
+        "nome", "descricao", "autor", "categoria", "plataformas", "acesso",
+        "acesso_verificado", "obs_acesso", "repo", "url", "instalacao",
+        "instalacoes", "risco", "atualizado",
+    ]
+    rows = []
+    for rec in records:
+        row = [
+            rec.get("nome") or "",
+            clean(rec.get("descricao"), 220),
+            rec.get("autor") or "",
+            rec.get("categoria") or "Geral",
+            rec.get("plataformas") or [],
+            rec.get("acesso") or "Grátis",
+            rec.get("acesso_verificado") or "",
+            rec.get("obs_acesso") or "",
+            rec.get("repo") or "",
+            rec.get("url") or "",
+            rec.get("instalacao") or "",
+            rec.get("instalacoes"),
+            rec.get("risco") or "",
+            rec.get("atualizado") or "",
+        ]
+        rows.append(row)
+    payload = {
+        "gerado_em": stamp,
+        "total": len(rows),
+        "campos": campos,
+        "estatisticas": {
+            "brutos": stats.get("brutos"),
+            "duplicados_removidos": stats.get("duplicados_removidos"),
+            "grupos_com_varias_fontes": stats.get("grupos_com_varias_fontes"),
+        },
+        "skills": rows,
+    }
+    (DATA / "skills-index.json").write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+    size = (DATA / "skills-index.json").stat().st_size
+    log(f"data/skills-index.json: {len(rows)} skills · {size/1024/1024:.1f} MB")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", choices=["skillstore", "skillssh", "mdskills", "claudskills", "all"], default="all")
     ap.add_argument("--limit", type=int, default=0, help="limite por fonte, para testes")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--no-verify", action="store_true")
+    ap.add_argument("--rededupe", action="store_true", help="reprocessa data/skills.json sem baixar as fontes")
     args = ap.parse_args()
 
-    records: list[dict[str, Any]] = []
-    if args.source in ("skillstore", "all"):
-        records += import_skillstore(args.limit)
-    if args.source in ("skillssh", "all"):
-        records += import_skills_sh(args.limit, args.workers)
-    if args.source in ("mdskills", "all"):
-        records += import_mdskills(args.limit, max(2, args.workers // 2))
-    if args.source in ("claudskills", "all"):
-        records += import_claudskills(args.limit, max(2, args.workers // 2))
+    if args.rededupe:
+        payload = json.loads((DATA / "skills.json").read_text(encoding="utf-8"))
+        records = payload.get("skills") or []
+        original_brutos = int((payload.get("estatisticas") or {}).get("brutos") or len(records))
+        for rec in records:
+            rec["categoria"] = norm_category(rec.get("categoria"))
+        log(f"Rededuplicando {len(records)} registros existentes…")
+    else:
+        records = []
+        if args.source in ("skillstore", "all"):
+            records += import_skillstore(args.limit)
+        if args.source in ("skillssh", "all"):
+            records += import_skills_sh(args.limit, args.workers)
+        if args.source in ("mdskills", "all"):
+            records += import_mdskills(args.limit, max(2, args.workers // 2))
+        if args.source in ("claudskills", "all"):
+            records += import_claudskills(args.limit, max(2, args.workers // 2))
 
     log(f"Brutos: {len(records)}")
     unique, stats = dedupe(records)
+    if args.rededupe:
+        stats["brutos"] = original_brutos
+        stats["duplicados_removidos"] = original_brutos - len(unique)
+        stats["registros_reprocessados"] = len(records)
     log(f"Únicos: {len(unique)} · duplicados removidos: {stats['duplicados_removidos']}")
 
     if not args.no_verify:
@@ -667,6 +813,7 @@ def main() -> int:
     }
     (DATA / "skills.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"data/skills.json: {len(unique)} skills")
+    export_index(unique, stamp, stats)
 
     fields = ["id", "nome", "descricao", "autor", "repo", "caminho", "url", "plataforma", "categoria", "licenca", "idiomas", "instalacoes", "risco", "acesso", "acesso_verificado", "obs_acesso", "instalacao", "atualizado", "plataformas"]
     with (DATA / "skills.csv").open("w", encoding="utf-8-sig", newline="") as fh:

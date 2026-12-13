@@ -37,6 +37,10 @@
   .stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted)}
   .stat b{color:var(--text);font-size:15px}
   .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+  .catalog-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 0;padding:14px 16px;border:1px solid #6e40c9;border-radius:12px;background:linear-gradient(135deg,#1c1230,#161b22)}
+  .catalog-banner b{color:#d2a8ff}
+  .catalog-banner p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .catalog-banner .btn{white-space:nowrap}
   main{max-width:1240px;margin:0 auto;padding:0 20px 60px}
   .explainer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
   @media(max-width:780px){.explainer{grid-template-columns:1fr}}
@@ -136,12 +140,20 @@
   <div class="note"><b>Skill pode executar scripts.</b> Leia o <code>SKILL.md</code>, a pasta <code>scripts/</code> e as referências antes de instalar. Selos de auditoria são informados pelas próprias plataformas e não garantem segurança. Contagens de skills mudam sem aviso — confira na fonte. <b>Sem afiliação.</b></div>
   <div class="stats" id="stats"></div>
   <div class="links">
+    <a href="skills.html"><b>Catálogo de skills →</b></a>
     <a href="https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-skills" target="_blank" rel="noopener">GitHub do projeto</a>
     <a href="https://tenentedoexercitodeproplayersemjogos.github.io/apis-oficiais-ia/" target="_blank" rel="noopener">APIs de IA</a>
     <a href="https://tenentedoexercitodeproplayersemjogos.github.io/modelos-ia-oficiais-gratuitos/" target="_blank" rel="noopener">Modelos grátis</a>
     <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Especificação SKILL.md</a>
     <a href="plataformas.json">JSON</a>
     <a href="plataformas.csv">CSV</a>
+  </div>
+  <div class="catalog-banner">
+    <div>
+      <b>Catálogo com milhares de skills</b>
+      <p>Busque por nome, descrição, autor ou categoria. Duplicatas removidas e acesso conferido no repositório oficial quando há cobrança.</p>
+    </div>
+    <a class="btn primary" href="skills.html">Abrir catálogo →</a>
   </div>
 </header>
 

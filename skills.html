@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Skills — Agent Skills sem duplicatas</title>
+<meta name="description" content="Catálogo pesquisável de Agent Skills (SKILL.md) com metadados, deduplicação por repositório e verificação de acesso no repositório oficial.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo de Skills — Agent Skills sem duplicatas">
+<meta property="og:description" content="Busque skills por nome, descrição, categoria, autor ou plataforma. Duplicatas removidas e acesso conferido no repositório oficial.">
+<meta property="og:url" content="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html">
+<link rel="canonical" href="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M20 40c0 4 3 6 8 6 6 0 9-3 9-7 0-4-3-6-8-7l-3-1c-2 0-3-1-3-3 0-2 2-3 5-3 3 0 5 1 5 4h5c0-5-3-8-10-8-6 0-10 3-10 7 0 4 3 6 8 7l3 1c3 0 4 1 4 3 0 2-2 3-5 3-4 0-6-1-6-4z' fill='%23a371f7'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+    --accent:#a371f7; --accent2:#2f81f7; --green:#3fb950; --amber:#d29922; --red:#f85149; --blue:#79c0ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  header{max-width:1240px;margin:0 auto;padding:34px 20px 10px}
+  .topline{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .kicker{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;font-size:11px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:12px 0 8px;letter-spacing:-.03em}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);max-width:900px;margin:0 0 14px;font-size:15px}
+  .note{border:1px solid #3d2b12;background:#221a0d;border-radius:10px;padding:11px 13px;color:#e3b341;font-size:12.5px;margin:0 0 16px}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .stat{border:1px solid var(--border);background:var(--panel);border-radius:20px;padding:5px 11px;font-size:12px;color:var(--muted)}
+  .stat b{color:var(--text)}
+  .links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:0 0 8px}
+  main{max-width:1240px;margin:0 auto;padding:0 20px 50px}
+  .controls{display:grid;grid-template-columns:minmax(220px,1fr) repeat(4,minmax(130px,auto));gap:8px;margin:22px 0 10px}
+  .controls input,.controls select{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 11px;font-size:13.5px;min-width:0}
+  .controls input:focus,.controls select:focus{outline:none;border-color:var(--accent)}
+  .filterbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;min-height:22px;color:var(--muted);font-size:12.5px;margin:0 0 12px}
+  .filterbar button{border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;background:#21262d;color:var(--text);cursor:pointer}
+  .filterbar button:hover{border-color:#8b949e}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+  .chips button{border:1px solid var(--border);border-radius:20px;background:var(--panel);color:var(--text);padding:4px 10px;font-size:12px;cursor:pointer}
+  .chips button:hover{border-color:var(--accent)}
+  .chips button.on{border-color:var(--accent);background:#241b36;color:#d2a8ff}
+  .chips .count{color:var(--muted);font-size:11px;margin-left:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
+  .card:hover{border-color:#484f58}
+  .card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .card h2{font-size:17px;line-height:1.25;margin:0;letter-spacing:-.01em;word-break:break-word}
+  .card h2 a{color:var(--text)}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{display:inline-block;border-radius:20px;padding:2px 8px;font-size:10.5px;line-height:1.5;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+  .b-cat{color:#d2a8ff;border-color:#6e40c9;background:#241b36}
+  .b-free{color:#56d364;border-color:#238636;background:#0f2a17}
+  .b-paid{color:#ff7b72;border-color:#8e1519;background:#2d1114}
+  .b-verify{color:#e3b341;border-color:#9e6a03;background:#2a1f0a}
+  .b-risk-low{color:#56d364;border-color:#238636}
+  .b-risk-medium{color:#e3b341;border-color:#9e6a03}
+  .b-risk-high{color:#ff7b72;border-color:#8e1519}
+  .desc{margin:0;font-size:13.5px;color:#c9d1d9;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .install{background:#0d1117;border:1px solid var(--border);border-radius:8px;padding:8px 9px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .install code{font-size:11.5px;color:#79c0ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  .install button{border:1px solid var(--border);border-radius:6px;background:#21262d;color:var(--text);font-size:11px;padding:3px 7px;cursor:pointer;flex:0 0 auto}
+  .install button:hover{border-color:var(--accent)}
+  .card-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:2px}
+  .btn{display:inline-block;border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:12px;color:var(--text);background:#21262d}
+  .btn:hover{border-color:#8b949e;text-decoration:none}
+  .btn.primary{background:#238636;border-color:#2ea043;color:#fff}
+  .btn.primary:hover{background:#2ea043}
+  .sources{font-size:11px;color:var(--muted)}
+  .load-wrap{display:flex;justify-content:center;margin:24px 0 0}
+  .load-wrap button{border:1px solid var(--border);border-radius:8px;padding:9px 18px;background:var(--panel);color:var(--text);cursor:pointer;font-size:13px}
+  .load-wrap button:hover{border-color:var(--accent)}
+  .empty{padding:44px;text-align:center;color:var(--muted);grid-column:1/-1}
+  .loading{padding:60px 20px;text-align:center;color:var(--muted)}
+  footer{max-width:1240px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:12.5px}
+  footer p{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#238636;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:900px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+  @media (max-width:560px){.controls{grid-template-columns:1fr}.controls input{grid-column:auto}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <span class="kicker">Agent Skills · Catálogo</span>
+    <span id="updated">Carregando…</span>
+  </div>
+  <h1>Catálogo de <span>Skills</span></h1>
+  <p class="sub">Skills de várias plataformas em um só lugar, com <strong>duplicatas removidas</strong> e metadados normalizados. O acesso é conferido no repositório oficial quando a plataforma indica cobrança.</p>
+  <div class="note"><b>Skill pode executar scripts.</b> Leia o <code>SKILL.md</code> e a pasta <code>scripts/</code> antes de instalar. Auditoria/risco são informados pela plataforma e não garantem segurança. Números e licenças mudam — confira a fonte.</div>
+  <div class="stats" id="stats"><span class="stat">Carregando catálogo…</span></div>
+  <div class="links">
+    <a href="./">← Plataformas</a>
+    <a href="data/skills.json">JSON</a>
+    <a href="data/skills.csv">CSV</a>
+    <a href="https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-skills" target="_blank" rel="noopener">GitHub do projeto</a>
+  </div>
+</header>
+
+<main>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Buscar skill, descrição, autor, categoria…" aria-label="Buscar skills">
+    <select id="cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+    <select id="plat" aria-label="Plataforma"><option value="">Todas as plataformas</option></select>
+    <select id="acesso" aria-label="Acesso">
+      <option value="">Acesso: todos</option>
+      <option value="Grátis">Grátis</option>
+      <option value="Freemium">Freemium</option>
+      <option value="Pago">Pago</option>
+      <option value="Grátis no repo oficial">Grátis no repo oficial</option>
+    </select>
+    <select id="sort" aria-label="Ordenar">
+      <option value="az">Nome (A–Z)</option>
+      <option value="za">Nome (Z–A)</option>
+      <option value="popular">Mais instalações</option>
+      <option value="recent">Mais recentes</option>
+    </select>
+  </div>
+  <div class="filterbar" id="filtro" aria-live="polite"></div>
+  <div class="chips" id="cats"></div>
+  <div id="grid"><div class="loading">Carregando catálogo…</div></div>
+  <div class="load-wrap" id="loadWrap" hidden><button type="button" id="loadMore">Carregar mais</button></div>
+</main>
+
+<footer>
+  <p><b>Como funciona a deduplicação:</b> o importador agrupa por repositório GitHub + nome normalizado, URL e nome + descrição. A mesma skill encontrada em várias plataformas vira um registro só, com todas as fontes listadas — inclusive quando foi copiada para outro repositório com a mesma descrição.</p>
+  <p><b>Acesso pago:</b> quando a plataforma marca uma skill como paga, o importador consulta o repositório oficial. Se o repo for público, a skill aparece como “Grátis no repo oficial” — a plataforma ainda pode cobrar por instalação, auditoria ou conveniência.</p>
+  <p>Sem afiliação com as plataformas. Links podem mudar ou sair do ar.</p>
+</footer>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PAGE = 48;
+let DATA = [], VIEW = [], shown = PAGE, meta = null;
+const initialHash = location.hash;
+
+const ACCESS_CLASS = { 'Grátis': 'b-free', 'Freemium': 'b-verify', 'Pago': 'b-paid', 'Grátis no repo oficial': 'b-free' };
+const RISK_CLASS = { 'low': 'b-risk-low', 'medium': 'b-risk-medium', 'high': 'b-risk-high' };
+const RISK_LABEL = { 'low': 'Risco baixo', 'medium': 'Risco médio', 'high': 'Risco alto' };
+
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function debounce(fn, ms=150){
+  let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+function fmt(n){
+  if (n === null || n === undefined) return '—';
+  return Number(n).toLocaleString('pt-BR');
+}
+function plural(n, one, many){ return n === 1 ? one : many; }
+
+async function load(){
+  try {
+    const res = await fetch('data/skills-index.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const payload = await res.json();
+    const campos = payload.campos || [];
+    DATA = (payload.skills || []).map(row => {
+      if (!Array.isArray(row)) return row;
+      const obj = {};
+      campos.forEach((key, i) => { obj[key] = row[i]; });
+      return obj;
+    });
+    meta = payload;
+    buildFilters();
+    bind();
+    readParams();
+    apply();
+    $('updated').textContent = 'Atualizado em ' + (payload.gerado_em ? new Date(payload.gerado_em).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }) : '—');
+  } catch (err) {
+    $('grid').innerHTML = `<div class="empty">Não foi possível carregar o catálogo.<br><small>${esc(err.message)}</small></div>`;
+    $('updated').textContent = 'Falha ao carregar';
+  }
+}
+
+function buildFilters(){
+  const cats = new Map(), plats = new Map();
+  for (const s of DATA){
+    cats.set(s.categoria || 'Geral', (cats.get(s.categoria || 'Geral') || 0) + 1);
+    for (const p of (s.plataformas && s.plataformas.length ? s.plataformas : [s.plataforma])){
+      if (p) plats.set(p, (plats.get(p) || 0) + 1);
+    }
+  }
+  const catSel = $('cat');
+  [...cats.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR')).forEach(([name, count]) => {
+    const o = document.createElement('option'); o.value = name; o.textContent = `${name} (${count})`; catSel.appendChild(o);
+  });
+  const platSel = $('plat');
+  [...plats.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR')).forEach(([name, count]) => {
+    const o = document.createElement('option'); o.value = name; o.textContent = `${name} (${count})`; platSel.appendChild(o);
+  });
+  const topCats = [...cats.entries()].sort((a,b) => b[1] - a[1]).slice(0, 10);
+  $('cats').innerHTML = topCats.map(([name, count]) =>
+    `<button type="button" data-cat="${esc(name)}">${esc(name)} <span class="count">${count}</span></button>`
+  ).join('');
+  $('cats').addEventListener('click', e => {
+    const b = e.target.closest('button[data-cat]');
+    if (!b) return;
+    $('cat').value = b.getAttribute('data-cat') === $('cat').value ? '' : b.getAttribute('data-cat');
+    apply();
+  });
+}
+
+function bind(){
+  $('q').addEventListener('input', debounce(apply));
+  for (const id of ['cat','plat','acesso','sort']) $(id).addEventListener('change', apply);
+  $('loadMore').addEventListener('click', () => { shown += PAGE; render(); });
+  $('filtro').addEventListener('click', e => { if (e.target && e.target.id === 'limpar') clearFilters(); });
+  $('grid').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-copy]');
+    if (btn) copyText(btn.getAttribute('data-copy'), btn);
+  });
+}
+
+function readParams(){
+  const qs = new URLSearchParams(location.search);
+  for (const id of ['q','cat','plat','acesso','sort']){
+    if (qs.has(id)) $(id).value = qs.get(id);
+  }
+}
+function syncParams(){
+  const qs = new URLSearchParams();
+  for (const id of ['q','cat','plat','acesso','sort']){
+    if ($(id).value) qs.set(id, $(id).value);
+  }
+  const url = (qs.toString() ? '?' + qs.toString() : location.pathname) + location.hash;
+  try { history.replaceState(null, '', url); } catch(e){}
+}
+function clearFilters(){
+  $('q').value = ''; $('cat').value = ''; $('plat').value = ''; $('acesso').value = ''; $('sort').value = 'az';
+  apply();
+}
+
+function apply(){
+  const q = $('q').value.trim().toLowerCase();
+  const cat = $('cat').value;
+  const plat = $('plat').value;
+  const acesso = $('acesso').value;
+  const sort = $('sort').value;
+  VIEW = DATA.filter(s => {
+    if (cat && (s.categoria || 'Geral') !== cat) return false;
+    if (plat && !(s.plataformas || [s.plataforma]).includes(plat)) return false;
+    if (acesso && (s.acesso_verificado || s.acesso) !== acesso && s.acesso !== acesso) return false;
+    if (q){
+      const hay = `${s.nome || ''} ${s.descricao || ''} ${s.autor || ''} ${s.categoria || ''} ${(s.plataformas || []).join(' ')} ${s.plataforma || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (sort === 'za') VIEW.sort((a,b) => (b.nome || '').localeCompare(a.nome || '', 'pt-BR'));
+  else if (sort === 'popular') VIEW.sort((a,b) => (b.instalacoes || 0) - (a.instalacoes || 0) || (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  else if (sort === 'recent') VIEW.sort((a,b) => String(b.atualizado || '').localeCompare(String(a.atualizado || '')));
+  else VIEW.sort((a,b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  shown = PAGE;
+  renderStats();
+  renderFilterbar();
+  render();
+  syncParams();
+  [...$('cats').querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.getAttribute('data-cat') === cat));
+}
+
+function renderStats(){
+  const unique = DATA.length;
+  const raw = meta && meta.estatisticas ? meta.estatisticas.brutos : unique;
+  const removed = meta && meta.estatisticas ? meta.estatisticas.duplicados_removidos : 0;
+  const cats = new Set(DATA.map(s => s.categoria || 'Geral')).size;
+  const plats = new Set(DATA.flatMap(s => s.plataformas || [s.plataforma]).filter(Boolean)).size;
+  const verified = DATA.filter(s => s.acesso_verificado === 'Grátis no repo oficial').length;
+  $('stats').innerHTML = [
+    `<span class="stat"><b>${fmt(unique)}</b> skills únicas</span>`,
+    `<span class="stat"><b>${fmt(raw)}</b> registros brutos</span>`,
+    `<span class="stat"><b>${fmt(removed)}</b> duplicatas removidas</span>`,
+    `<span class="stat"><b>${cats}</b> categorias</span>`,
+    `<span class="stat"><b>${plats}</b> plataformas</span>`,
+    `<span class="stat"><b>${verified}</b> grátis no repo oficial</span>`
+  ].join('');
+}
+
+function renderFilterbar(){
+  const active = [];
+  if ($('q').value.trim()) active.push('busca: “' + esc($('q').value.trim()) + '”');
+  for (const id of ['cat','plat','acesso']) if ($(id).value) active.push(esc($(id).value));
+  $('filtro').innerHTML =
+    `<span><b>${fmt(VIEW.length)}</b> de <b>${fmt(DATA.length)}</b> skills</span>` +
+    (active.length ? `<span>· ${active.join(' · ')}</span><button type="button" id="limpar">Limpar filtros</button>` : '<span>· sem filtros</span>');
+}
+
+function card(s){
+  const url = s.url || s.repo || '#';
+  const repo = s.repo || '';
+  const plats = (s.plataformas && s.plataformas.length ? s.plataformas : [s.plataforma]).filter(Boolean);
+  const access = s.acesso_verificado || s.acesso || 'Grátis';
+  const accessCls = ACCESS_CLASS[access] || (access === 'Pago' ? 'b-paid' : 'b-free');
+  const accessTitle = s.obs_acesso ? ` title="${esc(s.obs_acesso)}"` : '';
+  const risk = s.risco && RISK_LABEL[s.risco] ? `<span class="badge ${RISK_CLASS[s.risco] || ''}" title="Informado pela plataforma">${RISK_LABEL[s.risco]}</span>` : '';
+  const install = s.instalacao || '';
+  const fontes = plats;
+  return `<article class="card">
+    <div class="card-top">
+      <h2><a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.nome || 'Sem nome')}</a></h2>
+      <div class="badges">
+        <span class="badge b-cat">${esc(s.categoria || 'Geral')}</span>
+        <span class="badge ${accessCls}"${accessTitle}>${esc(access)}</span>
+        ${risk}
+      </div>
+    </div>
+    <p class="desc">${esc(s.descricao || 'Sem descrição disponível.')}</p>
+    <div class="meta">
+      ${s.autor ? `<span>por <b>${esc(s.autor)}</b></span>` : ''}
+      ${s.instalacoes ? `<span><b>${fmt(s.instalacoes)}</b> instalações</span>` : ''}
+      <span>${plats.map(esc).join(' · ')}</span>
+    </div>
+    ${install ? `<div class="install"><code>${esc(install)}</code><button type="button" data-copy="${esc(install)}">copiar</button></div>` : ''}
+    <div class="card-foot">
+      <a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Abrir skill ↗</a>
+      ${repo ? `<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">GitHub</a>` : ''}
+      ${fontes.length ? `<span class="sources">fonte: ${fontes.map(esc).join(', ')}</span>` : ''}
+    </div>
+  </article>`;
+}
+
+function render(){
+  const visible = VIEW.slice(0, shown);
+  if (!visible.length){
+    $('grid').innerHTML = '<div class="empty">Nenhuma skill encontrada com esses filtros.<br><button type="button" id="vazioLimpar">Limpar filtros</button></div>';
+    const b = $('vazioLimpar');
+    if (b) b.addEventListener('click', clearFilters);
+    $('loadWrap').hidden = true;
+    return;
+  }
+  $('grid').innerHTML = `<div class="grid">${visible.map(card).join('')}</div>`;
+  $('loadWrap').hidden = shown >= VIEW.length;
+  $('loadMore').textContent = `Carregar mais (${fmt(Math.min(PAGE, VIEW.length - shown))})`;
+}
+
+function copyText(text, btn){
+  const done = () => {
+    const old = btn.textContent; btn.textContent = 'copiado';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+    const t = $('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+load();
+</script>
+</body>
+</html>

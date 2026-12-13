@@ -30,11 +30,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/import_skills.py --source all --workers 12
 
+      - name: Gerar README e CSV
+        run: python scripts/gen_readme.py
+
       - name: Commitar catálogo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/skills.json data/skills.csv data/import-report.json
+          git add README.md plataformas.csv data/skills.json data/skills-index.json data/skills.csv data/import-report.json
           if git diff --staged --quiet; then
             echo "Sem mudanças."
           else

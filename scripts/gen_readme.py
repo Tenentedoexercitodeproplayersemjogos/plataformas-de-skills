@@ -37,6 +37,10 @@ def filtro(param: str, value: str) -> str:
     return f"{SITE}?{param}={quote(value)}"
 
 
+def num(value: int | None) -> str:
+    return f"{value:,}".replace(",", ".") if value is not None else "—"
+
+
 def link(url: str, label: str | None = None) -> str:
     if not url:
         return "—"
@@ -73,6 +77,7 @@ def main() -> None:
     )
     add("")
     add(f"🌐 **Site com busca e filtros:** {SITE}")
+    add(f"📚 **Catálogo de skills importadas:** {SITE}skills.html")
     add("")
     add(
         "⚠️ **Skill pode executar scripts.** Leia o `SKILL.md`, a pasta `scripts/` e as "
@@ -110,6 +115,44 @@ def main() -> None:
         "ensina *como* executar uma tarefa. Na prática, os dois se complementam."
     )
     add("")
+    report_path = ROOT / "data" / "import-report.json"
+    report = None
+    if report_path.exists():
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+        except Exception:
+            report = None
+    if report:
+        add("## Catálogo de skills importadas")
+        add("")
+        add(
+            f"Além do diretório de plataformas, o site inclui um catálogo com "
+            f"**{num(report['total'])} skills únicas** importadas de fontes públicas. "
+            f"Foram coletados **{num(report.get('brutos', report['total']))} registros brutos** e "
+            f"removidas **{num(report.get('duplicados_removidos', 0))} duplicatas** "
+            f"(mesmo repositório + nome, mesma URL ou mesmo nome + descrição)."
+        )
+        add("")
+        add(f"- **Catálogo com busca e filtros:** {SITE}skills.html")
+        add(f"- **JSON completo:** [data/skills.json](data/skills.json)")
+        add(f"- **Índice compacto da página:** [data/skills-index.json](data/skills-index.json)")
+        add(f"- **CSV:** [data/skills.csv](data/skills.csv)")
+        add("")
+        cats = report.get("categorias") or {}
+        if cats:
+            add("| Categoria | Skills |")
+            add("|---|---:|")
+            for cat, count in list(cats.items())[:12]:
+                add(f"| **{md(cat)}** | {count} |")
+            add("")
+        add(
+            "**Acesso pago:** quando uma plataforma marca uma skill como paga, o importador "
+            "consulta o repositório oficial no GitHub. Se o repositório for público, a skill "
+            "é classificada como **Grátis no repo oficial** — a plataforma ainda pode cobrar "
+            "por instalação, auditoria ou conveniência. Se o repositório não for público, "
+            "permanece como **Pago**."
+        )
+        add("")
     add("## Por categoria")
     add("")
     add("| Categoria | Plataformas | Exemplos | Filtro |")
@@ -202,6 +245,7 @@ def main() -> None:
     add("## Onde ver tudo")
     add("")
     add(f"- **Site completo, com busca e filtros:** {SITE}")
+    add(f"- **Catálogo de skills importadas:** {SITE}skills.html")
     add(f"- **CSV:** [plataformas.csv](plataformas.csv)")
     add(f"- **JSON:** [plataformas.json](plataformas.json)")
     add("- **Status dos links:** [status.json](status.json)")
@@ -213,11 +257,12 @@ def main() -> None:
     add("- `Auditoria` significa que a plataforma publica algum processo de revisão; não é garantia de segurança.")
     add("- `Open source` indica repositório público; licenças variam por projeto.")
     add("- MCP aparece como categoria complementar: conecta ferramentas, não substitui skills.")
+    add("- No catálogo, a deduplicação usa repositório + nome, URL e nome + descrição; a mesma skill pode aparecer em várias plataformas e vira um registro só, com todas as fontes.")
     add("- Sem afiliação com as plataformas. Links podem mudar ou sair do ar.")
     add("")
     add("---")
     add("")
-    add(f"_README, CSV e site gerados a partir de `plataformas.json` · atualizado em {date.today().strftime('%d/%m/%Y')}._")
+    add(f"_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em {date.today().strftime('%d/%m/%Y')}._")
 
     README_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

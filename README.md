@@ -3,6 +3,7 @@
 Diretório com **58 plataformas** para descobrir, instalar e publicar **Agent Skills** — pastas com `SKILL.md` que ensinam agentes de IA a executar tarefas específicas. Inclui marketplaces, diretórios, listas curadas, fontes oficiais, CLIs e o ecossistema MCP.
 
 🌐 **Site com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/
+📚 **Catálogo de skills importadas:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
 
 ⚠️ **Skill pode executar scripts.** Leia o `SKILL.md`, a pasta `scripts/` e as referências antes de instalar. Selos de auditoria são informados pelas próprias plataformas e não garantem segurança. Contagens mudam sem aviso — confira na fonte.
 
@@ -20,6 +21,32 @@ Diretório com **58 plataformas** para descobrir, instalar e publicar **Agent Sk
 Uma skill é uma pasta com um arquivo `SKILL.md` (frontmatter `name` e `description`) e, opcionalmente, scripts, referências e assets. O agente lê a descrição e carrega a skill quando a tarefa combina. O padrão aberto fica em [agentskills.io](https://agentskills.io/specification).
 
 **MCP não é skill.** MCP conecta o agente a ferramentas e dados externos; a skill ensina *como* executar uma tarefa. Na prática, os dois se complementam.
+
+## Catálogo de skills importadas
+
+Além do diretório de plataformas, o site inclui um catálogo com **25768 skills únicas** importadas de fontes públicas. Foram coletados **29652 registros brutos** e removidas **3884 duplicatas** (mesmo repositório + nome, mesma URL ou mesmo nome + descrição).
+
+- **Catálogo com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
+- **JSON completo:** [data/skills.json](data/skills.json)
+- **Índice compacto da página:** [data/skills-index.json](data/skills-index.json)
+- **CSV:** [data/skills.csv](data/skills.csv)
+
+| Categoria | Skills |
+|---|---:|
+| **Desenvolvimento** | 19251 |
+| **Produtividade** | 1007 |
+| **Dados** | 850 |
+| **Pesquisa** | 749 |
+| **Design** | 743 |
+| **DevOps** | 704 |
+| **Segurança** | 510 |
+| **Documentação** | 404 |
+| **Geral** | 392 |
+| **Comunicação** | 316 |
+| **Escrita** | 257 |
+| **Engenharia** | 145 |
+
+**Acesso pago:** quando uma plataforma marca uma skill como paga, o importador consulta o repositório oficial no GitHub. Se o repositório for público, a skill é classificada como **Grátis no repo oficial** — a plataforma ainda pode cobrar por instalação, auditoria ou conveniência. Se o repositório não for público, permanece como **Pago**.
 
 ## Por categoria
 
@@ -182,6 +209,7 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 ## Onde ver tudo
 
 - **Site completo, com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/
+- **Catálogo de skills importadas:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
 - **CSV:** [plataformas.csv](plataformas.csv)
 - **JSON:** [plataformas.json](plataformas.json)
 - **Status dos links:** [status.json](status.json)
@@ -193,8 +221,9 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 - `Auditoria` significa que a plataforma publica algum processo de revisão; não é garantia de segurança.
 - `Open source` indica repositório público; licenças variam por projeto.
 - MCP aparece como categoria complementar: conecta ferramentas, não substitui skills.
+- No catálogo, a deduplicação usa repositório + nome, URL e nome + descrição; a mesma skill pode aparecer em várias plataformas e vira um registro só, com todas as fontes.
 - Sem afiliação com as plataformas. Links podem mudar ou sair do ar.
 
 ---
 
-_README, CSV e site gerados a partir de `plataformas.json` · atualizado em 12/12/2026._
+_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 12/12/2026._
