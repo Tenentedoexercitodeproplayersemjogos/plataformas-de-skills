@@ -1,0 +1,43 @@
+name: Importar skills
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * 1'   # segunda, 08:00 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: importar-skills
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: pip install requests
+
+      - name: Importar e deduplicar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/import_skills.py --source all --workers 12
+
+      - name: Commitar catálogo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/skills.json data/skills.csv data/import-report.json
+          if git diff --staged --quiet; then
+            echo "Sem mudanças."
+          else
+            git commit -m "chore: atualiza catálogo de skills"
+            git push
+          fi
