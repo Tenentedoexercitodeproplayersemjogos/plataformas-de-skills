@@ -15,6 +15,17 @@ README_PATH = ROOT / "README.md"
 CSV_PATH = ROOT / "plataformas.csv"
 SITE = "https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/"
 REPO = "https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-skills"
+ACCESS_ORDER = {"Grátis": 0, "Freemium": 1, "Pago": 2}
+ACCESS_LABEL = {
+    "Grátis": "Plataformas não pagas (grátis)",
+    "Freemium": "Plataformas freemium (grátis + opção paga)",
+    "Pago": "Plataformas pagas",
+}
+ACCESS_NOTE = {
+    "Grátis": "Acesso gratuito, sem plano pago obrigatório.",
+    "Freemium": "Dá para usar de graça, mas recursos, packs ou API podem ser pagos.",
+    "Pago": "Exigem pagamento para usar.",
+}
 
 
 def md(value: object) -> str:
@@ -71,14 +82,12 @@ def main() -> None:
     add("")
     add("## Resumo")
     add("")
-    add(f"- **{len(data)}** plataformas em **{len(tipos)}** tipos e **{len(focos)}** focos")
-    acesso_line = (
+    add(f"- **{len(data)}** plataformas em **{len(tipos)}** categorias e **{len(focos)}** focos")
+    add(
         f"- **{acessos.get('Grátis', 0)}** grátis · "
-        f"**{acessos.get('Freemium', 0)}** freemium"
+        f"**{acessos.get('Freemium', 0)}** freemium · "
+        f"**{acessos.get('Pago', 0)}** pagas"
     )
-    if acessos.get("Pago"):
-        acesso_line += f" · **{acessos['Pago']}** pagas"
-    add(acesso_line)
     add(
         f"- **{auditorias.get('Sim', 0)}** com auditoria · **{auditorias.get('Parcial', 0)}** "
         f"com auditoria parcial · **{auditorias.get('Não', 0)}** sem auditoria"
@@ -101,9 +110,9 @@ def main() -> None:
         "ensina *como* executar uma tarefa. Na prática, os dois se complementam."
     )
     add("")
-    add("## Por tipo")
+    add("## Por categoria")
     add("")
-    add("| Tipo | Plataformas | Exemplos | Filtro |")
+    add("| Categoria | Plataformas | Exemplos | Filtro |")
     add("|---|---:|---|---|")
     for tipo, count in tipos.most_common():
         add(
@@ -121,9 +130,23 @@ def main() -> None:
             f"[ver]({filtro('foco', foco)}) |"
         )
     add("")
+    add("## Acesso por categoria")
+    add("")
+    add("| Categoria | Grátis | Freemium | Pagas | Total |")
+    add("|---|---:|---:|---:|---:|")
+    for tipo, count in tipos.most_common():
+        gratis = sum(1 for i in data if i["tipo"] == tipo and i["acesso"] == "Grátis")
+        freemium = sum(1 for i in data if i["tipo"] == tipo and i["acesso"] == "Freemium")
+        pagas = sum(1 for i in data if i["tipo"] == tipo and i["acesso"] == "Pago")
+        add(f"| **{md(tipo)}** | {gratis} | {freemium} | {pagas} | {count} |")
+    add(
+        f"| **Total** | {acessos.get('Grátis', 0)} | {acessos.get('Freemium', 0)} | "
+        f"{acessos.get('Pago', 0)} | {len(data)} |"
+    )
+    add("")
     add("## Destaques")
     add("")
-    add("| Plataforma | Tipo | Skills | Acesso | Auditoria | Site |")
+    add("| Plataforma | Categoria | Skills | Acesso | Auditoria | Site |")
     add("|---|---|---|---|---|---|")
     for item in sorted(destaques, key=lambda x: x["nome"].casefold()):
         add(
@@ -154,18 +177,28 @@ def main() -> None:
     add("npm i -g openskills                 # OpenSkills")
     add("```")
     add("")
-    add("## Todas as plataformas")
+    add("## Plataformas por acesso")
     add("")
-    add("| Plataforma | Tipo | Foco | Acesso | Auditoria | Skills | Site |")
-    add("|---|---|---|---|---|---|---|")
-    for item in data:
-        site_url = item.get("site") or item.get("github") or ""
-        add(
-            f"| **{md(item['nome'])}** | {md(item['tipo'])} | {md(item['foco'])} | "
-            f"{md(item['acesso'])} | {md(item['auditoria'])} | {md(item['skills'])} | "
-            f"{link(site_url, 'abrir')} |"
-        )
-    add("")
+    for acesso in ("Grátis", "Freemium", "Pago"):
+        items = [item for item in data if item["acesso"] == acesso]
+        items.sort(key=lambda item: (item["tipo"].casefold(), item["nome"].casefold()))
+        add(f"### {ACCESS_LABEL[acesso]} — {len(items)}")
+        add("")
+        add(f"_{ACCESS_NOTE[acesso]}_")
+        add("")
+        if not items:
+            add("Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão na seção Freemium.")
+            add("")
+            continue
+        add("| Plataforma | Categoria | Foco | Skills | Auditoria | Site |")
+        add("|---|---|---|---|---|---|")
+        for item in items:
+            site_url = item.get("site") or item.get("github") or ""
+            add(
+                f"| **{md(item['nome'])}** | {md(item['tipo'])} | {md(item['foco'])} | "
+                f"{md(item['skills'])} | {md(item['auditoria'])} | {link(site_url, 'abrir')} |"
+            )
+        add("")
     add("## Onde ver tudo")
     add("")
     add(f"- **Site completo, com busca e filtros:** {SITE}")
@@ -196,7 +229,15 @@ def main() -> None:
     with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
-        for item in data:
+        csv_items = sorted(
+            data,
+            key=lambda item: (
+                ACCESS_ORDER.get(item["acesso"], 9),
+                item["tipo"].casefold(),
+                item["nome"].casefold(),
+            ),
+        )
+        for item in csv_items:
             row = {key: item.get(key, "") for key in fields}
             row["idiomas"] = "; ".join(item.get("idiomas") or [])
             row["agentes"] = "; ".join(item.get("agentes") or [])
@@ -205,7 +246,7 @@ def main() -> None:
 
     print(f"README.md: {len(lines)} linhas")
     print(f"plataformas.csv: {len(data)} registros")
-    print(f"Tipos: {len(tipos)} | Focos: {len(focos)} | Destaques: {len(destaques)}")
+    print(f"Categorias: {len(tipos)} | Focos: {len(focos)} | Destaques: {len(destaques)}")
 
 
 if __name__ == "__main__":

@@ -13,11 +13,22 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Cursor", "GitHub Copilot", "OpenCode", "OpenClaw", "Windsurf", "Cline"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "GitHub Copilot",
+      "OpenCode",
+      "OpenClaw",
+      "Windsurf",
+      "Cline"
+    ],
     "instalacao": "npx skills add <owner/repo>",
     "destaque": true,
-    "obs": "O ranking usa telemetria anônima do CLI. Tem seções Official, Packs e Audits."
+    "obs": "Ranking All Time com 1.654.480 itens na checagem; a contagem inclui cópias/duplicatas e muda com frequência. O CLI instala em 20+ agentes."
   },
   {
     "id": "clawhub",
@@ -33,8 +44,12 @@
     "acesso": "Grátis",
     "open_source": "Parcial",
     "auditoria": "Sim",
-    "idiomas": ["Inglês"],
-    "agentes": ["OpenClaw"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "OpenClaw"
+    ],
     "instalacao": "openclaw://skills/install?name=<autor/skill>",
     "destaque": false,
     "obs": "As páginas mostram Security check (ex.: Clean), versão, licença e instalação em um clique no app OpenClaw."
@@ -53,11 +68,18 @@
     "acesso": "Freemium",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Multilíngue"],
-    "agentes": ["Claude Code", "Codex", "Cursor", "Claude.ai"],
+    "idiomas": [
+      "Multilíngue"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Claude.ai"
+    ],
     "instalacao": "",
     "destaque": true,
-    "obs": "Números informados pela plataforma. Interface e busca disponíveis em português."
+    "obs": "Anuncia 4,5 mi de arquivos SKILL.md públicos; a contagem inclui cópias/duplicatas e muda com frequência. Busca grátis; API paga."
   },
   {
     "id": "skillsdirectory",
@@ -68,16 +90,23 @@
     "site": "https://www.skillsdirectory.com",
     "github": "",
     "docs": "https://www.skillsdirectory.com/docs",
-    "skills": "991 mil",
+    "skills": "991.765",
     "skills_num": 991765,
     "acesso": "Freemium",
     "open_source": "Não",
     "auditoria": "Sim",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Cursor", "Codex", "Claude.ai"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "Claude.ai"
+    ],
     "instalacao": "",
     "destaque": true,
-    "obs": "Notas de segurança e Pro com download em um clique (US$ 19 vitalício ou US$ 4/mês)."
+    "obs": "Notas de segurança A–F e Pro pago opcional (US$ 19 vitalício ou US$ 4/mês). A contagem oscila a cada atualização."
   },
   {
     "id": "agentskill-sh",
@@ -93,8 +122,17 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Cursor", "GitHub Copilot", "Windsurf", "Zed", "Codex"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Cursor",
+      "GitHub Copilot",
+      "Windsurf",
+      "Zed",
+      "Codex"
+    ],
     "instalacao": "npx @agentskill.sh/cli@latest setup",
     "destaque": true,
     "obs": "Tem páginas por função (dev, produto, marketing etc.) e rótulos de qualidade/segurança."
@@ -113,8 +151,13 @@
     "acesso": "Freemium",
     "open_source": "Não",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Claude.ai"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Claude.ai"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Quality Score e instalação em um clique são recursos Pro (US$ 9/mês ou US$ 149 vitalício)."
@@ -133,11 +176,15 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code"
+    ],
     "instalacao": "",
     "destaque": false,
-    "obs": "Tem versão para MCP e marketplace; alguns espaços são patrocinados."
+    "obs": "Não confundir com Claude Marketplaces (claudemarketplaces.com). Tem versão para MCP e marketplace; alguns espaços são patrocinados."
   },
   {
     "id": "skillhub",
@@ -153,11 +200,18 @@
     "acesso": "Freemium",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Cursor", "Gemini CLI"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI"
+    ],
     "instalacao": "",
     "destaque": false,
-    "obs": "Explorar é grátis; compras individuais e Creator Pro (US$ 19/mês) são separados."
+    "obs": "Não confundir com Skills Hub (skills-hub.ai). Explorar é grátis; compras individuais e Creator Pro (US$ 19/mês) são separados."
   },
   {
     "id": "agentskillshub-top",
@@ -173,8 +227,14 @@
     "acesso": "Freemium",
     "open_source": "Parcial",
     "auditoria": "Sim",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude", "Codex", "Cursor"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude",
+      "Codex",
+      "Cursor"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Não afiliado ao agentskillshub.dev; parte do catálogo é aberta e há planos pagos."
@@ -193,8 +253,13 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Clientes MCP"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Clientes MCP"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "As etiquetas de revisão são metadados, não prova de auditoria de segurança (o próprio site avisa)."
@@ -213,8 +278,14 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Cursor"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
     "instalacao": "npx skillx-sh search \"<tarefa>\"",
     "destaque": false,
     "obs": "A própria skill do SkillX é instalada com npx skills add nextlevelbuilder/skillx."
@@ -233,8 +304,15 @@
     "acesso": "Freemium",
     "open_source": "Não",
     "auditoria": "Sim",
-    "idiomas": ["Português", "Inglês"],
-    "agentes": ["Claude", "Codex", "Claude Code"],
+    "idiomas": [
+      "Português",
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude",
+      "Codex",
+      "Claude Code"
+    ],
     "instalacao": "npx skillstore add @<pack>",
     "destaque": true,
     "obs": "Cada pack reúne várias skills e tem estado de auditoria e integridade do artefato."
@@ -253,8 +331,15 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Claude Desktop", "Agent SDK", "OpenClaw"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Claude Desktop",
+      "Agent SDK",
+      "OpenClaw"
+    ],
     "instalacao": "/plugin marketplace add davepoon/buildwithclaude",
     "destaque": false,
     "obs": "Licença MIT; o site estava instável no momento da checagem, mas o repositório está ativo."
@@ -273,8 +358,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Cowork", "Outros assistentes"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Cowork",
+      "Outros assistentes"
+    ],
     "instalacao": "/plugin marketplace add phuryn/pm-skills",
     "destaque": false,
     "obs": "Feito para Claude Code/Cowork; as skills são compatíveis com outros assistentes."
@@ -293,8 +384,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Kilo Code", "Kilo CLI", "Compatíveis"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Kilo Code",
+      "Kilo CLI",
+      "Compatíveis"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Mantido pela Kilo Org; inclui recursos além de skills."
@@ -313,8 +410,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Compatíveis"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Compatíveis"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Focado em cripto; exige cautela com chaves e operações financeiras."
@@ -333,8 +436,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["GitHub Copilot", "Claude Code", "Compatíveis"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "GitHub Copilot",
+      "Claude Code",
+      "Compatíveis"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Oficial da Microsoft; foco em Power Platform."
@@ -353,8 +462,13 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Codex", "Claude Code"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Codex",
+      "Claude Code"
+    ],
     "instalacao": "codex plugin marketplace add SpecterOps/skills",
     "destaque": false,
     "obs": "Inclui configurações de MCP para BloodHound e GhostWriter."
@@ -373,8 +487,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "OpenSkills"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "OpenSkills"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Curadoria de plugins; instalação via OpenSkills ou plugin marketplace."
@@ -393,8 +513,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Cursor"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
     "instalacao": "ccpi install <plugin>",
     "destaque": false,
     "obs": "Free e open source; mantido pela Intent Solutions."
@@ -413,8 +539,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Sim",
-    "idiomas": ["Inglês"],
-    "agentes": ["17 plataformas"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "17 plataformas"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Foco em governança e distribuição para 17 plataformas."
@@ -433,8 +563,13 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude", "Claude Code"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude",
+      "Claude Code"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Lista, não marketplace; os links levam a repositórios externos."
@@ -453,8 +588,15 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Gemini CLI", "Cursor"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Gemini CLI",
+      "Cursor"
+    ],
     "instalacao": "",
     "destaque": true,
     "obs": "Boa para descoberta manual; verifique cada skill antes de instalar."
@@ -473,8 +615,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["OpenClaw"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "OpenClaw"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Catálogo derivado do ClawHub; pode ficar defasado em relação à fonte."
@@ -493,8 +639,14 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["GitHub Copilot", "VS Code", "Compatíveis"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "GitHub Copilot",
+      "VS Code",
+      "Compatíveis"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Mantido pela GitHub; tem llms.txt para uso por agentes."
@@ -513,8 +665,15 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Cursor", "Gemini CLI"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Inclui catálogo local e foco em descoberta."
@@ -533,8 +692,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Codex"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Codex"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Curadoria da comunidade Composio."
@@ -553,8 +716,13 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude", "Claude Code"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude",
+      "Claude Code"
+    ],
     "instalacao": "npx skills add anthropics/skills",
     "destaque": true,
     "obs": "Referência de qualidade e estrutura; o padrão aberto fica em agentskills.io."
@@ -573,8 +741,13 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Codex", "ChatGPT"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Codex",
+      "ChatGPT"
+    ],
     "instalacao": "npx skills add openai/skills",
     "destaque": true,
     "obs": "Oficial da OpenAI; bom ponto de partida para Codex."
@@ -593,8 +766,15 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["GitHub Copilot", "Codex", "Claude Code", "Compatíveis"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "GitHub Copilot",
+      "Codex",
+      "Claude Code",
+      "Compatíveis"
+    ],
     "instalacao": "npx skills add microsoft/skills",
     "destaque": false,
     "obs": "Em desenvolvimento ativo; inclui evals e testes no repositório."
@@ -604,7 +784,7 @@
     "nome": "Agent Skills (padrão)",
     "tipo": "Documentação",
     "foco": "Geral",
-    "descricao": "Especificação aberta Agent Skills (SKILL.md), documentação para criadores e implementadores e vitrine de clientes compatíveis.",
+    "descricao": "Documentação do formato aberto Agent Skills (SKILL.md), com especificação, guia para criadores e vitrine de clientes compatíveis. Não é um catálogo de skills.",
     "site": "https://agentskills.io",
     "github": "https://github.com/agentskills/agentskills",
     "docs": "https://agentskills.io/specification",
@@ -613,11 +793,15 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Qualquer cliente compatível"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Qualquer cliente compatível"
+    ],
     "instalacao": "",
     "destaque": true,
-    "obs": "O padrão por trás de SKILL.md; comece pela especificação e pelo quickstart."
+    "obs": "Não é catálogo; é a especificação do formato. Comece pela especificação e pelo quickstart."
   },
   {
     "id": "anthropic-agent-skills-docs",
@@ -633,8 +817,13 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude API", "Claude apps"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude API",
+      "Claude apps"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Inclui guias de criação, avaliação e uso com a API."
@@ -653,8 +842,12 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Documentação de referência para o formato e o carregamento no Claude Code."
@@ -673,8 +866,13 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["ChatGPT", "Codex"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "ChatGPT",
+      "Codex"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "A URL antiga developers.openai.com/codex/skills redireciona para este guia."
@@ -693,8 +891,12 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["GitHub Copilot"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "GitHub Copilot"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Cobre skills no Copilot, no VS Code e em agentes."
@@ -713,8 +915,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["OpenCode"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "OpenCode"
+    ],
     "instalacao": "",
     "destaque": true,
     "obs": "O OpenCode também lê ~/.agents/skills, o diretório global usado por vários agentes."
@@ -733,8 +939,15 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Claude Code", "Codex", "Cursor", "45+ agentes"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "45+ agentes"
+    ],
     "instalacao": "npm i -g openskills",
     "destaque": false,
     "obs": "Útil para quem usa vários agentes e quer um fluxo único."
@@ -753,8 +966,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["24 agentes"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "24 agentes"
+    ],
     "instalacao": "Baixe em github.com/skillsgate/skillsgate/releases",
     "destaque": false,
     "obs": "Local-first, sem conta; macOS, Windows e Linux."
@@ -773,8 +990,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Qualquer"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Qualquer"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Bom para descobrir projetos fora dos diretórios; a qualidade varia bastante."
@@ -793,8 +1014,12 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "MCP é complemento, não substituto de skills: conecta ferramentas e dados."
@@ -813,8 +1038,14 @@
     "acesso": "Freemium",
     "open_source": "Parcial",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP", "Claude", "Cursor"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP",
+      "Claude",
+      "Cursor"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "O proxy MCP e a identidade gerenciada foram descontinuados em 31/10; confira o aviso no site."
@@ -833,8 +1064,12 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Além de MCP, mantém uma seção de skills e rankings."
@@ -853,8 +1088,12 @@
     "acesso": "Freemium",
     "open_source": "Parcial",
     "auditoria": "Sim",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Foca em MCP; bom para comparar servidores e clientes."
@@ -873,8 +1112,12 @@
     "acesso": "Grátis",
     "open_source": "Não",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Submissões e mudanças de listagem estavam pausadas no momento da checagem."
@@ -893,8 +1136,13 @@
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Parcial",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP", "Docker"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP",
+      "Docker"
+    ],
     "instalacao": "",
     "destaque": false,
     "obs": "Foco em isolamento e distribuição via containers."
@@ -908,15 +1156,341 @@
     "site": "https://github.com/punkpeye/awesome-mcp-servers",
     "github": "https://github.com/punkpeye/awesome-mcp-servers",
     "docs": "https://github.com/punkpeye/awesome-mcp-servers#readme",
-    "skills": "—",
-    "skills_num": 0,
+    "skills": "5.000+ servidores",
+    "skills_num": 5000,
     "acesso": "Grátis",
     "open_source": "Sim",
     "auditoria": "Não",
-    "idiomas": ["Inglês"],
-    "agentes": ["Clientes MCP"],
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Clientes MCP"
+    ],
     "instalacao": "",
     "destaque": false,
-    "obs": "Lista, não registro; confira manutenção e segurança de cada projeto."
+    "obs": "Lista comunitária; o número de servidores e a manutenção variam. Confira licença e segurança de cada projeto."
+  },
+  {
+    "id": "vercel-agent-skills",
+    "nome": "Vercel Agent Skills",
+    "tipo": "Fonte oficial",
+    "foco": "Desenvolvimento",
+    "descricao": "Catálogo oficial de skills publicadas pela Vercel, organizado por categoria (eve, React/Next.js, AI SDK, Sandbox, Design, Deploy, Commerce e mais).",
+    "site": "https://vercel.com/docs/agent-resources/skills",
+    "github": "",
+    "docs": "https://vercel.com/docs/agent-resources/skills",
+    "skills": "28",
+    "skills_num": 28,
+    "acesso": "Grátis",
+    "open_source": "Parcial",
+    "auditoria": "Parcial",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "GitHub Copilot",
+      "Cursor",
+      "Cline",
+      "18+ agentes"
+    ],
+    "instalacao": "npx skills add <owner/repo> --skill <skill-name>",
+    "destaque": true,
+    "obs": "Lista apenas skills da própria Vercel; instalação pelo skills CLI em 18+ agentes."
+  },
+  {
+    "id": "claudecodeskill",
+    "nome": "ClaudeCodeSkill",
+    "tipo": "Marketplace / diretório",
+    "foco": "Desenvolvimento",
+    "descricao": "Marketplace comunitário com 9.689+ skills gratuitas para Claude Code, Kiro, Cursor e Codex, organizadas em 10 categorias.",
+    "site": "https://claudecodeskill.org/marketplace",
+    "github": "",
+    "docs": "https://claudecodeskill.org/about",
+    "skills": "9.689+",
+    "skills_num": 9689,
+    "acesso": "Grátis",
+    "open_source": "Parcial",
+    "auditoria": "Parcial",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Kiro",
+      "Cursor",
+      "Codex"
+    ],
+    "instalacao": "Clone o repositório da skill ou baixe o SKILL.md",
+    "destaque": false,
+    "obs": "Sem cadastro ou chave anunciados; o diretório diz revisar estrutura, segurança e manutenção das skills."
+  },
+  {
+    "id": "interney-skills",
+    "nome": "InterNey Skills",
+    "tipo": "Comunidade",
+    "foco": "Geral",
+    "descricao": "Biblioteca brasileira em pt-BR com 10 skills próprias para Claude, ChatGPT e Gemini, criadas por Edney \"InterNey\" Souza.",
+    "site": "https://interney.net/skills-ia/",
+    "github": "",
+    "docs": "https://interney.net/skills-ia/",
+    "skills": "10",
+    "skills_num": 10,
+    "acesso": "Grátis",
+    "open_source": "Não",
+    "auditoria": "Parcial",
+    "idiomas": [
+      "Português"
+    ],
+    "agentes": [
+      "Claude",
+      "ChatGPT",
+      "Gemini"
+    ],
+    "instalacao": "Download na página da skill",
+    "destaque": true,
+    "obs": "9 downloads pedem nome e e-mail; o Consultor de Carreira baixa direto. Instruções conferidas em nov/2026."
+  },
+  {
+    "id": "agenticskills",
+    "nome": "AgenticSkills",
+    "tipo": "Marketplace / diretório",
+    "foco": "Geral",
+    "descricao": "Diretório curado de skills, servidores MCP e workflows, com ranking e a proposta de mostrar apenas o que \"vale a pena instalar\".",
+    "site": "https://agenticskills.io/",
+    "github": "",
+    "docs": "https://agenticskills.io/learn",
+    "skills": "207 + 181 MCPs",
+    "skills_num": 207,
+    "acesso": "Grátis",
+    "open_source": "Não",
+    "auditoria": "Parcial",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI"
+    ],
+    "instalacao": "",
+    "destaque": false,
+    "obs": "Monitora 9 plataformas; a curadoria é editorial e não substitui revisão de segurança."
+  },
+  {
+    "id": "mdskills",
+    "nome": "mdskills.ai",
+    "tipo": "Marketplace / diretório",
+    "foco": "Geral",
+    "descricao": "Marketplace comunitário de SKILL.md, plugins, MCP servers e regras, com interface em português e instalação por comando.",
+    "site": "https://www.mdskills.ai/",
+    "github": "",
+    "docs": "https://www.mdskills.ai/pt/docs/install-skills",
+    "skills": "4.000+",
+    "skills_num": 4000,
+    "acesso": "Freemium",
+    "open_source": "Não",
+    "auditoria": "Parcial",
+    "idiomas": [
+      "Português",
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude",
+      "ChatGPT",
+      "Cursor",
+      "Gemini",
+      "Grok",
+      "Copilot",
+      "Replit"
+    ],
+    "instalacao": "npx mdskills install owner/skill-name",
+    "destaque": true,
+    "obs": "A maioria é grátis; há uma seção de skills pagas. O site diz revisar qualidade, segurança e compatibilidade de cada listagem."
+  },
+  {
+    "id": "awesomeskill-ai",
+    "nome": "Awesome Skills",
+    "tipo": "Marketplace / diretório",
+    "foco": "Geral",
+    "descricao": "Índice de SKILL.md open-source do GitHub, com busca por categoria e tag e ranking por estrelas.",
+    "site": "https://awesomeskill.ai/",
+    "github": "",
+    "docs": "https://awesomeskill.ai/search",
+    "skills": "Não anunciado",
+    "skills_num": 0,
+    "acesso": "Grátis",
+    "open_source": "Parcial",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Codex",
+      "ChatGPT"
+    ],
+    "instalacao": "",
+    "destaque": false,
+    "obs": "Total não anunciado; os links levam ao repositório original de cada skill."
+  },
+  {
+    "id": "claudemarketplaces",
+    "nome": "Claude Marketplaces",
+    "tipo": "Marketplace / diretório",
+    "foco": "Desenvolvimento",
+    "descricao": "Diretório de skills, servidores MCP e plugins para Claude Code, com ranking por instalações reais e atualização diária.",
+    "site": "https://claudemarketplaces.com/",
+    "github": "",
+    "docs": "https://claudemarketplaces.com/skills",
+    "skills": "16.149",
+    "skills_num": 16149,
+    "acesso": "Grátis",
+    "open_source": "Não",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code"
+    ],
+    "instalacao": "Comando na página da skill",
+    "destaque": false,
+    "obs": "Também lista 4.492 MCP servers e 13.443 plugins. Destaque na listagem é pago; usar o diretório é grátis."
+  },
+  {
+    "id": "linkly-top-skills",
+    "nome": "Top 100 Agent Skills",
+    "tipo": "Lista curada",
+    "foco": "Geral",
+    "descricao": "Ranking diário dos 100 repositórios de skills mais estrelados do GitHub, mantido pela Linkly AI.",
+    "site": "https://linkly.ai/skills/top-repos",
+    "github": "",
+    "docs": "https://linkly.ai/skills",
+    "skills": "100 repos",
+    "skills_num": 100,
+    "acesso": "Grátis",
+    "open_source": "Não",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Outros agentes"
+    ],
+    "instalacao": "",
+    "destaque": false,
+    "obs": "Mede popularidade por estrelas, não qualidade ou segurança; a lista muda todos os dias."
+  },
+  {
+    "id": "skills-hub-ai",
+    "nome": "Skills Hub",
+    "tipo": "Marketplace / diretório",
+    "foco": "Geral",
+    "descricao": "Diretório sincronizado de repositórios públicos, com 31.500+ skills de 1.000+ fontes e CLI próprio.",
+    "site": "https://skills-hub.ai/",
+    "github": "",
+    "docs": "https://skills-hub.ai/docs/getting-started",
+    "skills": "31.500+",
+    "skills_num": 31500,
+    "acesso": "Grátis",
+    "open_source": "Parcial",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "GitHub Copilot",
+      "Windsurf",
+      "Gemini CLI"
+    ],
+    "instalacao": "npx @skills-hub-ai/cli install <skill-name>",
+    "destaque": false,
+    "obs": "Sem plano pago anunciado; as skills vêm de repositórios públicos e mantêm a licença original."
+  },
+  {
+    "id": "agensi",
+    "nome": "Agensi",
+    "tipo": "Marketplace / diretório",
+    "foco": "Geral",
+    "descricao": "Loja de skills com 43.000+ itens anunciados; parte grátis e parte paga ou cobrada por execução, com uso via conta e conexão do agente.",
+    "site": "https://www.agensi.io/agents",
+    "github": "",
+    "docs": "https://www.agensi.io/learn/getting-started",
+    "skills": "43.000+",
+    "skills_num": 43000,
+    "acesso": "Freemium",
+    "open_source": "Não",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude",
+      "Cursor",
+      "Codex",
+      "Gemini",
+      "OpenClaw"
+    ],
+    "instalacao": "Não instala local; requer conta e conexão do agente",
+    "destaque": false,
+    "obs": "A licença proíbe salvar/copiar a skill; a maioria é paga ou por execução. Navegar e usar a seção grátis não custa."
+  },
+  {
+    "id": "skillsmk",
+    "nome": "SkillsMK",
+    "tipo": "Marketplace / diretório",
+    "foco": "Geral",
+    "descricao": "Marketplace de skills open-source do GitHub, com 14.959 skills em 18 categorias e rankings.",
+    "site": "https://skillsmk.com/",
+    "github": "",
+    "docs": "https://skillsmk.com/faq",
+    "skills": "14.959",
+    "skills_num": 14959,
+    "acesso": "Grátis",
+    "open_source": "Parcial",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "OpenClaw",
+      "Outros agentes"
+    ],
+    "instalacao": "ZIP ou comando na página da skill",
+    "destaque": false,
+    "obs": "O topo é dominado por skills do OpenClaw; confira a licença e o código antes de instalar."
+  },
+  {
+    "id": "linkly-ai",
+    "nome": "Linkly AI",
+    "tipo": "CLI / app",
+    "foco": "MCP",
+    "descricao": "App desktop de busca local e contexto para agentes via MCP; também mantém o ranking Top 100 Agent Skills.",
+    "site": "https://linkly.ai/",
+    "github": "https://github.com/LinklyAI/linkly-ai-skills",
+    "docs": "https://linkly.ai/docs/en/",
+    "skills": "—",
+    "skills_num": 0,
+    "acesso": "Freemium",
+    "open_source": "Não",
+    "auditoria": "Não",
+    "idiomas": [
+      "Inglês"
+    ],
+    "agentes": [
+      "Claude Code",
+      "Clientes MCP"
+    ],
+    "instalacao": "Download em linkly.ai",
+    "destaque": false,
+    "obs": "Não é catálogo de skills; o app é gratuito para uso local, com planos pagos."
   }
 ]

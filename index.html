@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plataformas de Skills — onde encontrar e instalar Agent Skills</title>
-<meta name="description" content="Diretório com 46 plataformas para descobrir, instalar e publicar Agent Skills (SKILL.md) para Claude Code, Codex, OpenCode, Cursor, Copilot e outros agentes.">
+<meta name="description" content="Diretório com 58 plataformas para descobrir, instalar e publicar Agent Skills (SKILL.md) para Claude Code, Codex, OpenCode, Cursor, Copilot e outros agentes.">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plataformas de Skills — onde encontrar e instalar Agent Skills">
-<meta property="og:description" content="46 plataformas para descobrir, instalar e publicar Agent Skills (SKILL.md) para Claude Code, Codex, OpenCode, Cursor, Copilot e outros agentes.">
+<meta property="og:description" content="58 plataformas para descobrir, instalar e publicar Agent Skills (SKILL.md) para Claude Code, Codex, OpenCode, Cursor, Copilot e outros agentes.">
 <meta property="og:url" content="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/">
 <link rel="canonical" href="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M20 40c0 4 3 6 8 6 6 0 9-3 9-7 0-4-3-6-8-7l-3-1c-2 0-3-1-3-3 0-2 2-3 5-3 3 0 5 1 5 4h5c0-5-3-8-10-8-6 0-10 3-10 7 0 4 3 6 8 7l3 1c3 0 4 1 4 3 0 2-2 3-5 3-4 0-6-1-6-4z' fill='%23a371f7'/%3E%3C/svg%3E">
@@ -58,6 +58,22 @@
   .quick a,.quick button{border:1px solid var(--border);border-radius:20px;padding:3px 10px;color:var(--text);background:var(--panel);cursor:pointer;font-size:13px}
   .quick a:hover,.quick button:hover{border-color:var(--accent);text-decoration:none}
   .quick button.on{border-color:var(--accent);background:#241b36;color:#d2a8ff}
+  .groupbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;font-size:13px;color:var(--muted)}
+  .groupbar button{border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:12.5px;background:var(--panel);color:var(--text);cursor:pointer}
+  .groupbar button:hover{border-color:var(--accent)}
+  .groupbar button.on{border-color:var(--accent);background:#241b36;color:#d2a8ff}
+  .group{margin:30px 0 0}
+  .group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:8px}
+  .group-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .group-head .count{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:1px 8px}
+  .group-sub{margin:7px 0 0;color:var(--muted);font-size:13px}
+  .subgroup{margin:18px 0 0}
+  .subgroup h3{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;display:flex;align-items:center;gap:8px}
+  .subgroup h3 .count{font-size:11px;border:1px solid var(--border);border-radius:20px;padding:0 7px;color:var(--muted);letter-spacing:0}
+  .access-group{padding-left:14px;border-left:3px solid var(--border)}
+  .access-group.a-gratis{border-left-color:var(--green)}
+  .access-group.a-freemium{border-left-color:var(--amber)}
+  .access-group.a-pago{border-left-color:var(--red)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
   .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:20px;position:relative}
   .card:hover{border-color:#484f58}
@@ -115,7 +131,7 @@
     <span class="updated" id="updated">Atualizado em dez/2026</span>
   </div>
   <h1>Plataformas de <span>Skills</span></h1>
-  <p class="sub">Onde descobrir, instalar e publicar <strong>Agent Skills</strong> — pastas com <code>SKILL.md</code> que ensinam agentes de IA a executar tarefas específicas. Inclui marketplaces, diretórios, listas curadas, fontes oficiais, CLIs e o ecossistema MCP.</p>
+  <p class="sub">Onde descobrir, instalar e publicar <strong>Agent Skills</strong> — pastas com <code>SKILL.md</code> que ensinam agentes de IA a executar tarefas específicas. Inclui marketplaces, diretórios, listas curadas, fontes oficiais, CLIs e o ecossistema MCP. A lista é separada por acesso (grátis, freemium e pago) e por categoria.</p>
   <div class="note"><b>Skill pode executar scripts.</b> Leia o <code>SKILL.md</code>, a pasta <code>scripts/</code> e as referências antes de instalar. Selos de auditoria são informados pelas próprias plataformas e não garantem segurança. Contagens de skills mudam sem aviso — confira na fonte. <b>Sem afiliação.</b></div>
   <div class="stats" id="stats"></div>
   <div class="links">
@@ -137,7 +153,7 @@
 
   <div class="controls">
     <input id="q" type="search" placeholder="Buscar plataforma, agente, tipo…" aria-label="Buscar">
-    <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
+    <select id="tipo" aria-label="Categoria"><option value="">Todas as categorias</option></select>
     <select id="foco" aria-label="Foco"><option value="">Todos os focos</option></select>
     <select id="acesso" aria-label="Acesso">
       <option value="">Acesso: todos</option>
@@ -164,6 +180,8 @@
   <div class="quick">
     <span>Atalhos:</span>
     <button type="button" data-destaque="1" id="btnDestaque">★ Destaques</button>
+    <a href="?acesso=Gr%C3%A1tis">Grátis</a>
+    <a href="?acesso=Freemium">Freemium</a>
     <a href="?q=clawhub">ClawHub</a>
     <a href="?q=anthropic">Anthropic</a>
     <a href="?q=openai">OpenAI</a>
@@ -171,7 +189,13 @@
     <a href="?tipo=Lista+curada">Listas curadas</a>
     <a href="?tipo=Fonte+oficial">Fontes oficiais</a>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="groupbar" id="groupbar" role="group" aria-label="Agrupar plataformas">
+    <span>Agrupar:</span>
+    <button type="button" data-group="access" class="on">Acesso + categoria</button>
+    <button type="button" data-group="tipo">Categoria</button>
+    <button type="button" data-group="none">Tudo junto</button>
+  </div>
+  <div id="grid"></div>
   <noscript><p class="empty">Ative o JavaScript para ver os cartões e usar a busca. Os dados completos estão em <a href="plataformas.json">plataformas.json</a> e <a href="plataformas.csv">plataformas.csv</a>.</p></noscript>
 </main>
 
@@ -190,13 +214,18 @@
 
 <script>
 const $ = id => document.getElementById(id);
-let DATA = [], STATUS = null, view = [], destaqueOnly = false, didScroll = false;
+let DATA = [], STATUS = null, view = [], destaqueOnly = false, didScroll = false, groupMode = 'access';
 const initialHash = location.hash;
 
 const FREE_ORDER = { 'Grátis': 0, 'Freemium': 1, 'Pago': 2 };
 const AUD_ORDER = { 'Sim': 0, 'Parcial': 1, 'Não': 2 };
 const ACCESS_CLASS = { 'Grátis': 'b-gratis', 'Freemium': 'b-freemium', 'Pago': 'b-pago' };
 const AUD_CLASS = { 'Sim': 'b-aud-sim', 'Parcial': 'b-aud-parcial', 'Não': 'b-aud-nao' };
+const GROUPS = [
+  { key: 'Grátis', label: 'Não pagas (grátis)', cls: 'a-gratis', sub: 'Acesso gratuito, sem plano pago obrigatório.' },
+  { key: 'Freemium', label: 'Freemium (grátis + opção paga)', cls: 'a-freemium', sub: 'Dá para usar de graça, mas recursos, packs ou API podem ser pagos.' },
+  { key: 'Pago', label: 'Pagas', cls: 'a-pago', sub: 'Exigem pagamento para usar.' }
+];
 
 function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -254,13 +283,15 @@ async function load(){
 function buildStats(){
   const tipos = new Set(DATA.map(x => x.tipo)).size;
   const gratis = DATA.filter(x => x.acesso === 'Grátis').length;
+  const freemium = DATA.filter(x => x.acesso === 'Freemium').length;
+  const pagos = DATA.filter(x => x.acesso === 'Pago').length;
   const os = DATA.filter(x => x.open_source === 'Sim').length;
   const aud = DATA.filter(x => x.auditoria === 'Sim' || x.auditoria === 'Parcial').length;
   const dest = DATA.filter(x => x.destaque).length;
   $('stats').innerHTML = [
     `<span class="stat"><b>${DATA.length}</b> plataformas</span>`,
-    `<span class="stat"><b>${tipos}</b> tipos</span>`,
-    `<span class="stat"><b>${gratis}</b> grátis</span>`,
+    `<span class="stat"><b>${tipos}</b> categorias</span>`,
+    `<span class="stat"><b>${gratis}</b> grátis · <b>${freemium}</b> freemium · <b>${pagos}</b> pagas</span>`,
     `<span class="stat"><b>${os}</b> open source</span>`,
     `<span class="stat"><b>${aud}</b> com auditoria</span>`,
     `<span class="stat"><b>${dest}</b> destaques</span>`
@@ -276,6 +307,9 @@ function bind(){
   $('q').addEventListener('input', apply);
   for (const id of ['tipo','foco','acesso','auditoria','sort']) $(id).addEventListener('change', apply);
   $('btnDestaque').addEventListener('click', () => { destaqueOnly = !destaqueOnly; apply(); });
+  document.querySelectorAll('[data-group]').forEach(btn => {
+    btn.addEventListener('click', () => setGroup(btn.getAttribute('data-group')));
+  });
   $('filtro').addEventListener('click', e => {
     if (e.target && e.target.id === 'limpar'){ clearFilters(); }
   });
@@ -285,11 +319,17 @@ function bind(){
     copyText(btn.getAttribute('data-copy'), btn);
   });
 }
+function setGroup(mode){
+  groupMode = ['access','tipo','none'].includes(mode) ? mode : 'access';
+  apply();
+}
 function readParams(){
   const qs = new URLSearchParams(location.search);
   for (const id of ['q','tipo','foco','acesso','auditoria','sort']){
     if (qs.has(id)) $(id).value = qs.get(id);
   }
+  const g = qs.get('grupo');
+  if (['access','tipo','none'].includes(g)) groupMode = g;
   destaqueOnly = qs.get('destaque') === '1';
 }
 function syncParams(){
@@ -297,6 +337,7 @@ function syncParams(){
   for (const id of ['q','tipo','foco','acesso','auditoria','sort']){
     if ($(id).value) qs.set(id, $(id).value);
   }
+  if (groupMode !== 'access') qs.set('grupo', groupMode);
   if (destaqueOnly) qs.set('destaque','1');
   const url = (qs.toString() ? '?' + qs.toString() : location.pathname) + location.hash;
   try { history.replaceState(null, '', url); } catch(e){}
@@ -329,6 +370,7 @@ function apply(){
   renderFilterbar();
   syncParams();
   $('btnDestaque').classList.toggle('on', destaqueOnly);
+  document.querySelectorAll('[data-group]').forEach(b => b.classList.toggle('on', b.getAttribute('data-group') === groupMode));
 }
 function renderFilterbar(){
   const active = [];
@@ -349,7 +391,35 @@ function render(){
     if (b) b.addEventListener('click', clearFilters);
     return;
   }
-  $('grid').innerHTML = view.map(card).join('');
+  if (groupMode === 'none'){
+    $('grid').innerHTML = `<div class="grid">${view.map(card).join('')}</div>`;
+    return;
+  }
+  if (groupMode === 'tipo'){
+    const tipos = [...new Set(view.map(p => p.tipo))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+    $('grid').innerHTML = tipos.map(tipo => groupBlock(tipo, view.filter(p => p.tipo === tipo))).join('');
+    return;
+  }
+  $('grid').innerHTML = GROUPS.map(g => {
+    const items = view.filter(p => p.acesso === g.key);
+    if (!items.length) return '';
+    const tipos = [...new Set(items.map(p => p.tipo))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+    const subgroups = tipos.map(tipo => {
+      const sub = items.filter(p => p.tipo === tipo);
+      return `<div class="subgroup"><h3>${esc(tipo)} <span class="count">${sub.length}</span></h3><div class="grid">${sub.map(card).join('')}</div></div>`;
+    }).join('');
+    return `<section class="group access-group ${g.cls}">
+      <div class="group-head"><h2>${esc(g.label)}</h2><span class="count">${items.length}</span></div>
+      <p class="group-sub">${esc(g.sub)}</p>
+      ${subgroups}
+    </section>`;
+  }).join('');
+}
+function groupBlock(title, items){
+  return `<section class="group">
+    <div class="group-head"><h2>${esc(title)}</h2><span class="count">${items.length}</span></div>
+    <div class="grid">${items.map(card).join('')}</div>
+  </section>`;
 }
 function card(p){
   const st = statusOf(p.id);
