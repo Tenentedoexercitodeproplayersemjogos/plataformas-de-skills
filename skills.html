@@ -109,7 +109,7 @@
   <div class="controls">
     <input id="q" type="search" placeholder="Buscar skill, descrição, autor, categoria…" aria-label="Buscar skills">
     <select id="cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
-    <select id="plat" aria-label="Plataforma"><option value="">Todas as plataformas</option></select>
+    <select id="plat" aria-label="Fonte"><option value="">Todas as fontes</option></select>
     <select id="acesso" aria-label="Acesso">
       <option value="">Acesso: todos</option>
       <option value="Grátis">Grátis</option>
@@ -276,14 +276,16 @@ function renderStats(){
   const removed = meta && meta.estatisticas ? meta.estatisticas.duplicados_removidos : 0;
   const cats = new Set(DATA.map(s => s.categoria || 'Geral')).size;
   const plats = new Set(DATA.flatMap(s => s.plataformas || [s.plataforma]).filter(Boolean)).size;
-  const verified = DATA.filter(s => s.acesso_verificado === 'Grátis no repo oficial').length;
+  const paid = DATA.filter(s => (s.acesso_verificado || s.acesso) === 'Pago').length;
+  const freeRepo = DATA.filter(s => s.acesso_verificado === 'Grátis no repo oficial').length;
   $('stats').innerHTML = [
     `<span class="stat"><b>${fmt(unique)}</b> skills únicas</span>`,
     `<span class="stat"><b>${fmt(raw)}</b> registros brutos</span>`,
     `<span class="stat"><b>${fmt(removed)}</b> duplicatas removidas</span>`,
     `<span class="stat"><b>${cats}</b> categorias</span>`,
-    `<span class="stat"><b>${plats}</b> plataformas</span>`,
-    `<span class="stat"><b>${verified}</b> grátis no repo oficial</span>`
+    `<span class="stat"><b>${plats}</b> fontes</span>`,
+    `<span class="stat"><b>${fmt(paid)}</b> pagas</span>`,
+    ...(freeRepo ? [`<span class="stat"><b>${fmt(freeRepo)}</b> grátis no repo oficial</span>`] : []),
   ].join('');
 }
 
