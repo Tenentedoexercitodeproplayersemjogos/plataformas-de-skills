@@ -182,7 +182,7 @@ def main() -> None:
     for acesso in ("Grátis", "Freemium", "Pago"):
         items = [item for item in data if item["acesso"] == acesso]
         items.sort(key=lambda item: (item["tipo"].casefold(), item["nome"].casefold()))
-        add(f"### {ACCESS_LABEL[acesso]} — {len(items)}")
+        add(f"### {ACCESS_LABEL[acesso]} — {len(items) if items else 'nenhuma'}")
         add("")
         add(f"_{ACCESS_NOTE[acesso]}_")
         add("")

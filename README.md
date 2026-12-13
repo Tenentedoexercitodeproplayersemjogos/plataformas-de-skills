@@ -173,7 +173,7 @@ _Dá para usar de graça, mas recursos, packs ou API podem ser pagos._
 | **Glama** | MCP | MCP | Milhares | Sim | [abrir](https://glama.ai/mcp) |
 | **Smithery (Arcade)** | MCP | MCP | Milhares | Parcial | [abrir](https://www.smithery.ai/) |
 
-### Plataformas pagas — 0
+### Plataformas pagas — nenhuma
 
 _Exigem pagamento para usar._
 
