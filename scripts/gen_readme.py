@@ -7,6 +7,7 @@ import json
 from collections import Counter
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = ROOT / "plataformas.json"
@@ -19,6 +20,10 @@ REPO = "https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-s
 def md(value: object) -> str:
     text = "" if value is None else str(value)
     return text.replace("|", r"\|").replace("\n", " ").strip()
+
+
+def filtro(param: str, value: str) -> str:
+    return f"{SITE}?{param}={quote(value)}"
 
 
 def link(url: str, label: str | None = None) -> str:
@@ -98,17 +103,23 @@ def main() -> None:
     add("")
     add("## Por tipo")
     add("")
-    add("| Tipo | Plataformas | Exemplos |")
-    add("|---|---:|---|")
+    add("| Tipo | Plataformas | Exemplos | Filtro |")
+    add("|---|---:|---|---|")
     for tipo, count in tipos.most_common():
-        add(f"| **{md(tipo)}** | {count} | {md(exemplos(data, 'tipo', tipo))} |")
+        add(
+            f"| **{md(tipo)}** | {count} | {md(exemplos(data, 'tipo', tipo))} | "
+            f"[ver]({filtro('tipo', tipo)}) |"
+        )
     add("")
     add("## Por foco")
     add("")
-    add("| Foco | Plataformas | Exemplos |")
-    add("|---|---:|---|")
+    add("| Foco | Plataformas | Exemplos | Filtro |")
+    add("|---|---:|---|---|")
     for foco, count in focos.most_common():
-        add(f"| **{md(foco)}** | {count} | {md(exemplos(data, 'foco', foco))} |")
+        add(
+            f"| **{md(foco)}** | {count} | {md(exemplos(data, 'foco', foco))} | "
+            f"[ver]({filtro('foco', foco)}) |"
+        )
     add("")
     add("## Destaques")
     add("")

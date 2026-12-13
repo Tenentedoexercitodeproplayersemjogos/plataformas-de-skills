@@ -23,27 +23,27 @@ Uma skill é uma pasta com um arquivo `SKILL.md` (frontmatter `name` e `descript
 
 ## Por tipo
 
-| Tipo | Plataformas | Exemplos |
-|---|---:|---|
-| **Marketplace / diretório** | 13 | Agent Skills Hub (.dev), agentskill.sh, AgentSkillsHub, Claude Code Marketplace… |
-| **Comunidade** | 8 | Agent Skills Platform, Binance Skills Hub, Build with Claude, Kilo Marketplace… |
-| **Lista curada** | 7 | Agentic Awesome Skills, Awesome Agent Skills, Awesome Claude Skills, Awesome Codex Skills… |
-| **MCP** | 7 | Awesome MCP Servers, Docker MCP Catalog, Glama, MCP.so… |
-| **Documentação** | 6 | Agent Skills (padrão), Anthropic Agent Skills Docs, Claude Code Skills Docs, GitHub Copilot Agent Skills… |
-| **Fonte oficial** | 3 | Anthropic Skills, Microsoft Skills, OpenAI Skills |
-| **CLI / app** | 2 | OpenSkills, SkillsGate |
+| Tipo | Plataformas | Exemplos | Filtro |
+|---|---:|---|---|
+| **Marketplace / diretório** | 13 | Agent Skills Hub (.dev), agentskill.sh, AgentSkillsHub, Claude Code Marketplace… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=Marketplace%20/%20diret%C3%B3rio) |
+| **Comunidade** | 8 | Agent Skills Platform, Binance Skills Hub, Build with Claude, Kilo Marketplace… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=Comunidade) |
+| **Lista curada** | 7 | Agentic Awesome Skills, Awesome Agent Skills, Awesome Claude Skills, Awesome Codex Skills… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=Lista%20curada) |
+| **MCP** | 7 | Awesome MCP Servers, Docker MCP Catalog, Glama, MCP.so… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=MCP) |
+| **Documentação** | 6 | Agent Skills (padrão), Anthropic Agent Skills Docs, Claude Code Skills Docs, GitHub Copilot Agent Skills… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=Documenta%C3%A7%C3%A3o) |
+| **Fonte oficial** | 3 | Anthropic Skills, Microsoft Skills, OpenAI Skills | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=Fonte%20oficial) |
+| **CLI / app** | 2 | OpenSkills, SkillsGate | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?tipo=CLI%20/%20app) |
 
 ## Por foco
 
-| Foco | Plataformas | Exemplos |
-|---|---:|---|
-| **Geral** | 22 | Agent Skills (padrão), Agentic Awesome Skills, agentskill.sh, AgentSkillsHub… |
-| **Desenvolvimento** | 11 | Agent Skills Platform, Awesome GitHub Copilot, Build with Claude, Claude Code Marketplace… |
-| **MCP** | 8 | Agent Skills Hub (.dev), Awesome MCP Servers, Docker MCP Catalog, Glama… |
-| **Microsoft** | 2 | Microsoft Skills, Power Platform Skills |
-| **Crypto** | 1 | Binance Skills Hub |
-| **Produto** | 1 | PM Skills |
-| **Segurança** | 1 | SpecterOps Skills |
+| Foco | Plataformas | Exemplos | Filtro |
+|---|---:|---|---|
+| **Geral** | 22 | Agent Skills (padrão), Agentic Awesome Skills, agentskill.sh, AgentSkillsHub… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=Geral) |
+| **Desenvolvimento** | 11 | Agent Skills Platform, Awesome GitHub Copilot, Build with Claude, Claude Code Marketplace… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=Desenvolvimento) |
+| **MCP** | 8 | Agent Skills Hub (.dev), Awesome MCP Servers, Docker MCP Catalog, Glama… | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=MCP) |
+| **Microsoft** | 2 | Microsoft Skills, Power Platform Skills | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=Microsoft) |
+| **Crypto** | 1 | Binance Skills Hub | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=Crypto) |
+| **Produto** | 1 | PM Skills | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=Produto) |
+| **Segurança** | 1 | SpecterOps Skills | [ver](https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/?foco=Seguran%C3%A7a) |
 
 ## Destaques
 
