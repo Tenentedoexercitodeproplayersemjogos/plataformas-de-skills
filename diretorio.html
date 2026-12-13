@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diretório de Skills — centenas de milhares sem duplicatas</title>
+<meta name="description" content="Diretório pesquisável com centenas de milhares de Agent Skills de repositórios públicos, com nota de segurança, deduplicação e links para a origem.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diretório de Skills — centenas de milhares de skills">
+<meta property="og:description" content="Navegue por letra ou busque em todo o diretório. Duplicatas removidas e nota de segurança da origem.">
+<meta property="og:url" content="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/diretorio.html">
+<link rel="canonical" href="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/diretorio.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M20 40c0 4 3 6 8 6 6 0 9-3 9-7 0-4-3-6-8-7l-3-1c-2 0-3-1-3-3 0-2 2-3 5-3 3 0 5 1 5 4h5c0-5-3-8-10-8-6 0-10 3-10 7 0 4 3 6 8 7l3 1c3 0 4 1 4 3 0 2-2 3-5 3-4 0-6-1-6-4z' fill='%23a371f7'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+    --accent:#a371f7; --accent2:#2f81f7; --green:#3fb950; --amber:#d29922; --red:#f85149; --blue:#79c0ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  header{max-width:1240px;margin:0 auto;padding:34px 20px 10px}
+  .topline{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .kicker{text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;font-size:11px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:12px 0 8px;letter-spacing:-.03em}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);max-width:920px;margin:0 0 14px;font-size:15px}
+  .note{border:1px solid #3d2b12;background:#221a0d;border-radius:10px;padding:11px 13px;color:#e3b341;font-size:12.5px;margin:0 0 16px}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .stat{border:1px solid var(--border);background:var(--panel);border-radius:20px;padding:5px 11px;font-size:12px;color:var(--muted)}
+  .stat b{color:var(--text)}
+  .links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:0 0 8px}
+  main{max-width:1240px;margin:0 auto;padding:0 20px 50px}
+  .controls{display:grid;grid-template-columns:minmax(220px,1fr) repeat(3,minmax(140px,auto));gap:8px;margin:22px 0 10px}
+  .controls input,.controls select{background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 11px;font-size:13.5px;min-width:0}
+  .controls input:focus,.controls select:focus{outline:none;border-color:var(--accent)}
+  .filterbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;min-height:22px;color:var(--muted);font-size:12.5px;margin:0 0 12px}
+  .filterbar button{border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;background:#21262d;color:var(--text);cursor:pointer}
+  .filterbar button:hover{border-color:#8b949e}
+  .letters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+  .letters button{border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);padding:5px 9px;font-size:12px;cursor:pointer;min-width:34px}
+  .letters button:hover{border-color:var(--accent)}
+  .letters button.on{border-color:var(--accent);background:#241b36;color:#d2a8ff}
+  .letters .count{color:var(--muted);font-size:10.5px;margin-left:4px}
+  .letters .all{min-width:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
+  .card:hover{border-color:#484f58}
+  .card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .card h2{font-size:17px;line-height:1.25;margin:0;letter-spacing:-.01em;word-break:break-word}
+  .card h2 a{color:var(--text)}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{display:inline-block;border-radius:20px;padding:2px 8px;font-size:10.5px;line-height:1.5;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+  .b-cat{color:#d2a8ff;border-color:#6e40c9;background:#241b36}
+  .g-a{color:#56d364;border-color:#238636;background:#0f2a17}
+  .g-b{color:#a5d6a7;border-color:#2e7d32;background:#102312}
+  .g-c{color:#e3b341;border-color:#9e6a03;background:#2a1f0a}
+  .g-d{color:#ffa657;border-color:#9e4a03;background:#2a160a}
+  .g-f{color:#ff7b72;border-color:#8e1519;background:#2d1114}
+  .g-none{color:var(--muted);border-color:var(--border)}
+  .desc{margin:0;font-size:13.5px;color:#c9d1d9;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .desc.muted{color:var(--muted);font-style:italic}
+  .meta{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .meta b{color:var(--text);font-weight:600}
+  .card-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:2px}
+  .btn{display:inline-block;border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:12px;color:var(--text);background:#21262d}
+  .btn:hover{border-color:#8b949e;text-decoration:none}
+  .btn.primary{background:#238636;border-color:#2ea043;color:#fff}
+  .btn.primary:hover{background:#2ea043}
+  .sources{font-size:11px;color:var(--muted)}
+  .load-wrap{display:flex;justify-content:center;margin:24px 0 0}
+  .load-wrap button{border:1px solid var(--border);border-radius:8px;padding:9px 18px;background:var(--panel);color:var(--text);cursor:pointer;font-size:13px}
+  .load-wrap button:hover{border-color:var(--accent)}
+  .empty{padding:44px;text-align:center;color:var(--muted);grid-column:1/-1}
+  .empty button{margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:8px 14px;background:#21262d;color:var(--text);cursor:pointer}
+  .loading{padding:60px 20px;text-align:center;color:var(--muted)}
+  .progress{height:5px;background:#21262d;border-radius:4px;overflow:hidden;margin:14px auto;max-width:340px}
+  .progress i{display:block;height:100%;width:35%;background:var(--accent);animation:slide 1.1s infinite ease-in-out}
+  @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(380%)}}
+  footer{max-width:1240px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:12.5px}
+  footer p{margin:4px 0}
+  @media (max-width:900px){.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+  @media (max-width:560px){.controls{grid-template-columns:1fr}.controls input{grid-column:auto}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <span class="kicker">Agent Skills · Diretório</span>
+    <span id="updated">Carregando…</span>
+  </div>
+  <h1>Diretório de <span>Skills</span></h1>
+  <p class="sub">Centenas de milhares de skills de repositórios públicos, com <strong>duplicatas removidas</strong>, categoria estimada e nota de segurança. Navegue por letra ou pesquise em todo o diretório.</p>
+  <div class="note"><b>Skill pode executar scripts.</b> Leia o <code>SKILL.md</code> e a pasta <code>scripts/</code> antes de instalar. A nota de segurança e a categoria são informadas pela origem e não garantem segurança. O acesso individual não foi verificado — confira a página original.</div>
+  <div class="stats" id="stats"><span class="stat">Carregando diretório…</span></div>
+  <div class="links">
+    <a href="./">← Plataformas</a>
+    <a href="skills.html">Catálogo rico (25 mil)</a>
+    <a href="data/directory/manifest.json">Manifesto</a>
+    <a href="data/directory-report.json">Relatório</a>
+    <a href="https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-skills" target="_blank" rel="noopener">GitHub do projeto</a>
+  </div>
+</header>
+
+<main>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Buscar nesta letra…" aria-label="Buscar skills">
+    <select id="cat" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+    <select id="grade" aria-label="Nota de segurança">
+      <option value="">Nota: todas</option>
+      <option value="A">A (melhor)</option>
+      <option value="B">B</option>
+      <option value="C">C</option>
+      <option value="D">D</option>
+      <option value="F">F (pior)</option>
+    </select>
+    <select id="sort" aria-label="Ordenar">
+      <option value="az">Nome (A–Z)</option>
+      <option value="za">Nome (Z–A)</option>
+      <option value="grade">Nota (A–F)</option>
+    </select>
+  </div>
+  <div class="filterbar" id="filtro" aria-live="polite"></div>
+  <div class="letters" id="letters"></div>
+  <div id="grid"><div class="loading">Carregando diretório…</div></div>
+  <div class="load-wrap" id="loadWrap" hidden><button type="button" id="loadMore">Carregar mais</button></div>
+</main>
+
+<footer>
+  <p><b>O que é este diretório:</b> são registros leves do <a href="https://www.skillsdirectory.com" target="_blank" rel="noopener">Skills Directory</a> — nome, descrição curta, autor, categoria estimada, nota de segurança e link. O catálogo rico continua em <a href="skills.html">skills.html</a>.</p>
+  <p><b>Deduplicação:</b> removemos repetidos pelo slug, por autor + nome e por nome + descrição. Também comparamos com as 25.728 skills do catálogo rico para não duplicar o que já estava lá.</p>
+  <p><b>Acesso:</b> o diretório lista skills de repositórios públicos, mas não verificamos cada repositório individualmente. “Grátis” aqui significa que a ficha é pública; o repo pode ter licença ou cobrança própria.</p>
+  <p>Sem afiliação com as plataformas. Links podem mudar ou sair do ar.</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const PAGE = 60;
+const BASE = 'https://www.skillsdirectory.com/skills/';
+
+let manifest = null;
+let items = [];        // itens da fonte atual (letra ou índice global)
+let view = [];         // itens após filtros
+let shown = PAGE;
+let mode = 'letter';   // 'letter' | 'global'
+let currentLetter = 'a';
+let searchData = null; // índice global carregado
+let searchLoading = false;
+let query = '', cat = '', grade = '', sort = 'az';
+
+function esc(value){
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function debounce(fn, ms=220){
+  let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+function fmt(n){
+  if (n === null || n === undefined) return '—';
+  return Number(n).toLocaleString('pt-BR');
+}
+function mb(bytes){
+  if (!bytes) return '—';
+  return (bytes / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB';
+}
+function version(){
+  return encodeURIComponent(manifest && manifest.gerado_em ? manifest.gerado_em : '1');
+}
+function gradeClass(g){
+  return g ? 'g-' + String(g).toLowerCase() : 'g-none';
+}
+
+async function init(){
+  try {
+    const res = await fetch('data/directory/manifest.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    manifest = await res.json();
+    buildStats();
+    buildLetters();
+    buildFilters();
+    bind();
+    $('updated').textContent = 'Atualizado em ' + (manifest.gerado_em ? new Date(manifest.gerado_em).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }) : '—');
+    readParams();
+  } catch (err) {
+    $('grid').innerHTML = `<div class="empty">Não foi possível carregar o diretório.<br><small>${esc(err.message)}</small></div>`;
+    $('updated').textContent = 'Falha ao carregar';
+  }
+}
+
+function buildStats(){
+  const bus = manifest.busca || {};
+  $('stats').innerHTML = [
+    `<span class="stat"><b>${fmt(manifest.total)}</b> skills únicas</span>`,
+    `<span class="stat"><b>${fmt(manifest.brutos)}</b> registros brutos</span>`,
+    `<span class="stat"><b>${fmt(manifest.ignorados_duplicados)}</b> duplicatas removidas</span>`,
+    `<span class="stat"><b>${fmt(manifest.autores)}</b> autores</span>`,
+    `<span class="stat"><b>${fmt((manifest.shards || []).length)}</b> shards</span>`,
+    bus.bytes ? `<span class="stat"><b>${mb(bus.bytes)}</b> índice de busca</span>` : '',
+  ].join('');
+}
+
+function buildLetters(){
+  const total = (manifest.shards || []).reduce((acc, s) => acc + s.count, 0) || manifest.total;
+  const parts = [`<button type="button" data-letter="todas" class="all" title="Buscar em todas as letras">Todas <span class="count">${fmt(total)}</span></button>`];
+  for (const shard of manifest.shards || []){
+    parts.push(`<button type="button" data-letter="${esc(shard.id)}" title="${esc(shard.label)}">${esc(shard.label)} <span class="count">${fmt(shard.count)}</span></button>`);
+  }
+  $('letters').innerHTML = parts.join('');
+}
+
+function buildFilters(){
+  const cats = manifest.categorias || {};
+  const catSel = $('cat');
+  Object.entries(cats).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR')).forEach(([name, count]) => {
+    const o = document.createElement('option');
+    o.value = name; o.textContent = `${name} (${fmt(count)})`;
+    catSel.appendChild(o);
+  });
+  const gradeSel = $('grade');
+  const grades = manifest.grades || {};
+  for (const g of ['A','B','C','D','F']){
+    if (grades[g] === undefined) continue;
+    const o = gradeSel.querySelector(`option[value="${g}"]`);
+    if (o) o.textContent = `${g} (${fmt(grades[g])})`;
+  }
+}
+
+function bind(){
+  $('q').addEventListener('input', debounce(onQuery));
+  for (const id of ['cat','grade','sort']) $(id).addEventListener('change', () => {
+    if (id === 'cat') cat = $('cat').value;
+    if (id === 'grade') grade = $('grade').value;
+    if (id === 'sort') sort = $('sort').value;
+    apply();
+  });
+  $('letters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-letter]');
+    if (!b) return;
+    const letter = b.getAttribute('data-letter');
+    if (letter === 'todas') selectAll();
+    else selectLetter(letter);
+  });
+  $('loadMore').addEventListener('click', () => { shown += PAGE; render(); });
+  $('filtro').addEventListener('click', e => {
+    if (e.target && e.target.id === 'limpar') clearFilters();
+    if (e.target && e.target.id === 'buscaGlobal') selectAll();
+  });
+  $('grid').addEventListener('click', e => {
+    if (e.target && e.target.id === 'vazioGlobal') selectAll();
+  });
+}
+
+function readParams(){
+  const qs = new URLSearchParams(location.search);
+  query = qs.get('q') || '';
+  cat = qs.get('cat') || '';
+  grade = qs.get('grade') || '';
+  sort = qs.get('sort') || 'az';
+  $('q').value = query;
+  $('cat').value = cat;
+  $('grade').value = grade;
+  $('sort').value = sort;
+  const letra = qs.get('letra') || '';
+  if (letra === 'todas' || (!letra && query)) selectAll();
+  else selectLetter(letra || 'a');
+}
+
+function syncParams(){
+  const qs = new URLSearchParams();
+  qs.set('letra', mode === 'global' ? 'todas' : currentLetter);
+  if (query) qs.set('q', query);
+  if (cat) qs.set('cat', cat);
+  if (grade) qs.set('grade', grade);
+  if (sort && sort !== 'az') qs.set('sort', sort);
+  try { history.replaceState(null, '', '?' + qs.toString()); } catch(e){}
+}
+
+function markLetters(){
+  [...$('letters').querySelectorAll('button')].forEach(b => {
+    const value = b.getAttribute('data-letter');
+    b.classList.toggle('on', mode === 'global' ? value === 'todas' : value === currentLetter);
+  });
+}
+
+async function selectLetter(letter){
+  mode = 'letter';
+  currentLetter = letter;
+  markLetters();
+  $('q').placeholder = 'Buscar nesta letra…';
+  $('grid').innerHTML = '<div class="loading">Carregando letra ' + esc(letter.toUpperCase()) + '…</div>';
+  $('loadWrap').hidden = true;
+  try {
+    const res = await fetch(`data/directory/${encodeURIComponent(letter)}.json?v=${version()}`, { cache: 'force-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const payload = await res.json();
+    const campos = ['nome','descricao','autor','categoria','grade','slug'];
+    items = (payload.items || []).map(row => {
+      const obj = {};
+      campos.forEach((key, i) => { obj[key] = row[i]; });
+      obj.cat = obj.categoria || 'Geral';
+      return obj;
+    });
+    apply();
+  } catch (err) {
+    $('grid').innerHTML = `<div class="empty">Não foi possível carregar a letra ${esc(letter.toUpperCase())}.<br><small>${esc(err.message)}</small></div>`;
+  }
+}
+
+async function loadSearch(){
+  if (searchData || searchLoading) return searchData;
+  searchLoading = true;
+  $('grid').innerHTML = `<div class="loading">Carregando o índice de busca global (${mb((manifest.busca || {}).bytes)})…<div class="progress"><i></i></div><small>O navegador guarda o arquivo em cache depois.</small></div>`;
+  $('loadWrap').hidden = true;
+  try {
+    const res = await fetch(`data/directory/search.json?v=${version()}`, { cache: 'force-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const payload = await res.json();
+    const cats = payload.categorias || [];
+    searchData = (payload.items || []).map(([nome, slug, autor, catId, grade]) => ({
+      nome, slug, autor, cat: cats[catId] || 'Geral', grade
+    }));
+    items = searchData;
+    mode = 'global';
+    markLetters();
+    $('q').placeholder = 'Buscar em todas as letras…';
+    apply();
+    return searchData;
+  } catch (err) {
+    $('grid').innerHTML = `<div class="empty">Não foi possível carregar o índice de busca.<br><small>${esc(err.message)}</small><br><button type="button" id="vazioGlobal">Tentar de novo</button></div>`;
+    throw err;
+  } finally {
+    searchLoading = false;
+  }
+}
+
+async function selectAll(){
+  mode = 'global';
+  markLetters();
+  $('q').placeholder = 'Buscar em todas as letras…';
+  if (searchData){
+    items = searchData;
+    apply();
+    return;
+  }
+  try { await loadSearch(); } catch(e){}
+}
+
+function onQuery(){
+  query = $('q').value.trim();
+  if (mode === 'global' && !searchData && query.length >= 2){
+    loadSearch().then(apply).catch(() => {});
+    return;
+  }
+  apply();
+}
+
+function clearFilters(){
+  query = ''; cat = ''; grade = ''; sort = 'az';
+  $('q').value = ''; $('cat').value = ''; $('grade').value = ''; $('sort').value = 'az';
+  apply();
+}
+
+function apply(){
+  if (mode === 'global' && !searchData){
+    $('filtro').innerHTML = '';
+    return;
+  }
+  const q = query.toLowerCase();
+  view = items.filter(s => {
+    if (cat && (s.cat || 'Geral') !== cat) return false;
+    if (grade && (s.grade || '') !== grade) return false;
+    if (q){
+      const hay = `${s.nome || ''} ${s.autor || ''} ${s.cat || ''} ${s.slug || ''} ${s.descricao || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (sort === 'za') view.reverse();
+  else if (sort === 'grade'){
+    const rank = { 'A': 0, 'B': 1, 'C': 2, 'D': 3, 'F': 4 };
+    view.sort((a,b) => (rank[a.grade] ?? 9) - (rank[b.grade] ?? 9) || (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  }
+  shown = PAGE;
+  renderFilterbar();
+  render();
+  markLetters();
+  syncParams();
+}
+
+function renderFilterbar(){
+  const active = [];
+  if (query) active.push('busca: “' + esc(query) + '”');
+  if (cat) active.push(esc(cat));
+  if (grade) active.push('nota ' + esc(grade));
+  const where = mode === 'global' ? 'em todo o diretório' : `na letra ${esc((currentLetter || '').toUpperCase())}`;
+  let extra = '';
+  if (mode === 'letter' && query && !view.length){
+    extra = ' <button type="button" id="buscaGlobal">Buscar em todas as letras</button>';
+  }
+  $('filtro').innerHTML =
+    `<span><b>${fmt(view.length)}</b> de <b>${fmt(items.length)}</b> skills ${where}</span>` +
+    (active.length ? `<span>· ${active.join(' · ')}</span><button type="button" id="limpar">Limpar filtros</button>` : '<span>· sem filtros</span>') +
+    extra;
+}
+
+function card(s){
+  const url = BASE + encodeURIComponent(s.slug || '');
+  const g = s.grade || '';
+  const desc = s.descricao
+    ? `<p class="desc">${esc(s.descricao)}</p>`
+    : `<p class="desc muted">Descrição disponível na página de origem.</p>`;
+  return `<article class="card">
+    <div class="card-top">
+      <h2><a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.nome || 'Sem nome')}</a></h2>
+      <div class="badges">
+        <span class="badge b-cat">${esc(s.cat || 'Geral')}</span>
+        <span class="badge ${gradeClass(g)}" title="Nota de segurança informada pela origem">${g || 'sem nota'}</span>
+      </div>
+    </div>
+    ${desc}
+    <div class="meta">
+      ${s.autor ? `<span>por <b>${esc(s.autor)}</b></span>` : ''}
+      <span>fonte: Skills Directory</span>
+    </div>
+    <div class="card-foot">
+      <a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">Abrir no Skills Directory ↗</a>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const visible = view.slice(0, shown);
+  if (!visible.length){
+    $('grid').innerHTML = `<div class="empty">Nenhuma skill encontrada com esses filtros.${mode === 'letter' ? '<br><button type="button" id="vazioGlobal">Buscar em todas as letras</button>' : ''}</div>`;
+    $('loadWrap').hidden = true;
+    return;
+  }
+  $('grid').innerHTML = `<div class="grid">${visible.map(card).join('')}</div>`;
+  $('loadWrap').hidden = shown >= view.length;
+  const remaining = Math.max(0, view.length - shown);
+  $('loadMore').textContent = `Carregar mais (${fmt(Math.min(PAGE, remaining))})`;
+}
+
+init();
+</script>
+</body>
+</html>
