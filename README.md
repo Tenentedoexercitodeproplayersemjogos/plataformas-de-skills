@@ -40,6 +40,8 @@ Além do diretório de plataformas, o site inclui um catálogo com **25.728 skil
 
 **Acesso no catálogo:** **25.728** grátis.
 
+**Nenhuma skill foi marcada como paga** pelas fontes importadas nesta rodada. Se alguma for marcada, o importador consulta o repositório oficial e distingue “Pago” de “Grátis no repo oficial”.
+
 | Categoria | Skills |
 |---|---:|
 | **Desenvolvimento** | 20.133 |

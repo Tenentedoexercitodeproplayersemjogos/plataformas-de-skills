@@ -151,6 +151,13 @@ def main() -> None:
                 f"**{num(count)}** {nome.lower()}" for nome, count in acessos_catalogo.items()
             )
             add(f"**Acesso no catálogo:** {resumo}.")
+            if not any(nome in ("Pago", "Freemium") for nome in acessos_catalogo):
+                add("")
+                add(
+                    "**Nenhuma skill foi marcada como paga** pelas fontes importadas nesta rodada. "
+                    "Se alguma for marcada, o importador consulta o repositório oficial e distingue "
+                    "“Pago” de “Grátis no repo oficial”."
+                )
             add("")
         cats = report.get("categorias") or {}
         if cats:
