@@ -24,7 +24,7 @@ Uma skill é uma pasta com um arquivo `SKILL.md` (frontmatter `name` e `descript
 
 ## Catálogo de skills importadas
 
-Além do diretório de plataformas, o site inclui um catálogo com **25768 skills únicas** importadas de fontes públicas. Foram coletados **29652 registros brutos** e removidas **3884 duplicatas** (mesmo repositório + nome, mesma URL ou mesmo nome + descrição).
+Além do diretório de plataformas, o site inclui um catálogo com **25.728 skills únicas** importadas de fontes públicas. Foram coletados **29.653 registros brutos** e removidas **3.925 duplicatas** (mesmo repositório + nome, mesma URL ou mesmo nome + descrição).
 
 - **Catálogo com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
 - **JSON completo:** [data/skills.json](data/skills.json)
@@ -33,17 +33,17 @@ Além do diretório de plataformas, o site inclui um catálogo com **25768 skill
 
 | Categoria | Skills |
 |---|---:|
-| **Desenvolvimento** | 19251 |
-| **Produtividade** | 1007 |
-| **Dados** | 850 |
-| **Pesquisa** | 749 |
-| **Design** | 743 |
-| **DevOps** | 704 |
-| **Segurança** | 510 |
-| **Documentação** | 404 |
+| **Desenvolvimento** | 20133 |
+| **Produtividade** | 847 |
+| **Dados** | 762 |
+| **Pesquisa** | 646 |
+| **DevOps** | 564 |
+| **Design** | 504 |
+| **Segurança** | 432 |
 | **Geral** | 392 |
-| **Comunicação** | 316 |
-| **Escrita** | 257 |
+| **Documentação** | 345 |
+| **Comunicação** | 239 |
+| **Escrita** | 217 |
 | **Engenharia** | 145 |
 
 **Acesso pago:** quando uma plataforma marca uma skill como paga, o importador consulta o repositório oficial no GitHub. Se o repositório for público, a skill é classificada como **Grátis no repo oficial** — a plataforma ainda pode cobrar por instalação, auditoria ou conveniência. Se o repositório não for público, permanece como **Pago**.
@@ -226,4 +226,4 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 
 ---
 
-_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 12/12/2026._
+_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 13/12/2026._
