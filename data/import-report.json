@@ -1,0 +1,52 @@
+{
+  "gerado_em": "2026-12-13T01:40:54+00:00",
+  "total": 27143,
+  "brutos": 29652,
+  "unicos": 27143,
+  "duplicados_removidos": 2509,
+  "por_plataforma": {
+    "skills.sh": 18003,
+    "Skillstore": 7940,
+    "ClaudSkills": 955,
+    "mdskills.ai": 245
+  },
+  "categorias": {
+    "Desenvolvimento": 20275,
+    "Dados": 897,
+    "Produtividade": 867,
+    "Design": 852,
+    "Pesquisa": 789,
+    "DevOps": 748,
+    "Segurança": 527,
+    "Documentação": 420,
+    "Geral": 393,
+    "Comunicação": 324,
+    "Escrita": 261,
+    "office": 170,
+    "Engenharia": 150,
+    "legal": 73,
+    "Conteúdo": 68,
+    "Vendas": 53,
+    "Produto": 49,
+    "Growth": 47,
+    "Dev Tools": 31,
+    "Git & Workflow": 29,
+    "Testes": 20,
+    "Backend": 14,
+    "Games / 3D": 11,
+    "Databases": 11,
+    "Design & Creative": 10,
+    "Frontend": 9,
+    "Documentos": 8,
+    "Mobile": 8,
+    "Finance & Commerce": 8,
+    "Marketing": 7,
+    "Advertising": 6,
+    "Video & Podcast": 4,
+    "Research & Academic": 4
+  },
+  "acesso": {
+    "Grátis": 27143
+  },
+  "acesso_verificado": {}
+}
