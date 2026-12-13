@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Gera README.md e plataformas.csv a partir de plataformas.json."""
+from __future__ import annotations
+
+import csv
+import json
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+JSON_PATH = ROOT / "plataformas.json"
+README_PATH = ROOT / "README.md"
+CSV_PATH = ROOT / "plataformas.csv"
+SITE = "https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/"
+REPO = "https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-skills"
+
+
+def md(value: object) -> str:
+    text = "" if value is None else str(value)
+    return text.replace("|", r"\|").replace("\n", " ").strip()
+
+
+def link(url: str, label: str | None = None) -> str:
+    if not url:
+        return "—"
+    return f"[{label or url}]({url})"
+
+
+def exemplos(items: list[dict], key: str, value: str, limit: int = 4) -> str:
+    names = [item["nome"] for item in items if item[key] == value]
+    shown = ", ".join(names[:limit])
+    return shown + ("…" if len(names) > limit else "")
+
+
+def main() -> None:
+    data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    data.sort(key=lambda item: item["nome"].casefold())
+
+    tipos = Counter(item["tipo"] for item in data)
+    focos = Counter(item["foco"] for item in data)
+    acessos = Counter(item["acesso"] for item in data)
+    auditorias = Counter(item["auditoria"] for item in data)
+    abertos = sum(1 for item in data if item["open_source"] in {"Sim", "Parcial"})
+    destaques = [item for item in data if item.get("destaque")]
+
+    lines: list[str] = []
+    add = lines.append
+
+    add("# Plataformas de Skills")
+    add("")
+    add(
+        f"Diretório com **{len(data)} plataformas** para descobrir, instalar e publicar "
+        "**Agent Skills** — pastas com `SKILL.md` que ensinam agentes de IA a executar "
+        "tarefas específicas. Inclui marketplaces, diretórios, listas curadas, fontes "
+        "oficiais, CLIs e o ecossistema MCP."
+    )
+    add("")
+    add(f"🌐 **Site com busca e filtros:** {SITE}")
+    add("")
+    add(
+        "⚠️ **Skill pode executar scripts.** Leia o `SKILL.md`, a pasta `scripts/` e as "
+        "referências antes de instalar. Selos de auditoria são informados pelas próprias "
+        "plataformas e não garantem segurança. Contagens mudam sem aviso — confira na fonte."
+    )
+    add("")
+    add("## Resumo")
+    add("")
+    add(f"- **{len(data)}** plataformas em **{len(tipos)}** tipos e **{len(focos)}** focos")
+    acesso_line = (
+        f"- **{acessos.get('Grátis', 0)}** grátis · "
+        f"**{acessos.get('Freemium', 0)}** freemium"
+    )
+    if acessos.get("Pago"):
+        acesso_line += f" · **{acessos['Pago']}** pagas"
+    add(acesso_line)
+    add(
+        f"- **{auditorias.get('Sim', 0)}** com auditoria · **{auditorias.get('Parcial', 0)}** "
+        f"com auditoria parcial · **{auditorias.get('Não', 0)}** sem auditoria"
+    )
+    add(f"- **{abertos}** com código/repositório público (open source ou parcial)")
+    add(f"- **{len(destaques)}** destaques editoriais")
+    add("- Verificação automática dos links com `scripts/check_links.py`")
+    add("")
+    add("## O que é uma skill?")
+    add("")
+    add(
+        "Uma skill é uma pasta com um arquivo `SKILL.md` (frontmatter `name` e "
+        "`description`) e, opcionalmente, scripts, referências e assets. O agente lê a "
+        "descrição e carrega a skill quando a tarefa combina. O padrão aberto fica em "
+        "[agentskills.io](https://agentskills.io/specification)."
+    )
+    add("")
+    add(
+        "**MCP não é skill.** MCP conecta o agente a ferramentas e dados externos; a skill "
+        "ensina *como* executar uma tarefa. Na prática, os dois se complementam."
+    )
+    add("")
+    add("## Por tipo")
+    add("")
+    add("| Tipo | Plataformas | Exemplos |")
+    add("|---|---:|---|")
+    for tipo, count in tipos.most_common():
+        add(f"| **{md(tipo)}** | {count} | {md(exemplos(data, 'tipo', tipo))} |")
+    add("")
+    add("## Por foco")
+    add("")
+    add("| Foco | Plataformas | Exemplos |")
+    add("|---|---:|---|")
+    for foco, count in focos.most_common():
+        add(f"| **{md(foco)}** | {count} | {md(exemplos(data, 'foco', foco))} |")
+    add("")
+    add("## Destaques")
+    add("")
+    add("| Plataforma | Tipo | Skills | Acesso | Auditoria | Site |")
+    add("|---|---|---|---|---|---|")
+    for item in sorted(destaques, key=lambda x: x["nome"].casefold()):
+        add(
+            f"| **{md(item['nome'])}** | {md(item['tipo'])} | {md(item['skills'])} | "
+            f"{md(item['acesso'])} | {md(item['auditoria'])} | {link(item['site'], 'abrir')} |"
+        )
+    add("")
+    add("## Como instalar")
+    add("")
+    add("O caminho mais comum é o CLI do [skills.sh](https://skills.sh):")
+    add("")
+    add("```bash")
+    add("# instalar uma skill de um repositório")
+    add("npx skills add anthropics/skills")
+    add("")
+    add("# instalar globalmente para agentes específicos")
+    add("npx skills add owner/repo -g -a claude-code codex cursor opencode -y")
+    add("")
+    add("# listar sem instalar")
+    add("npx skills add owner/repo -l")
+    add("```")
+    add("")
+    add("Outros caminhos aparecem no campo `instalacao` de cada plataforma. Exemplos:")
+    add("")
+    add("```bash")
+    add("npx skillstore add @<pack>          # Skillstore")
+    add("npx skillx-sh search \"<tarefa>\"      # SkillX")
+    add("npm i -g openskills                 # OpenSkills")
+    add("```")
+    add("")
+    add("## Todas as plataformas")
+    add("")
+    add("| Plataforma | Tipo | Foco | Acesso | Auditoria | Skills | Site |")
+    add("|---|---|---|---|---|---|---|")
+    for item in data:
+        site_url = item.get("site") or item.get("github") or ""
+        add(
+            f"| **{md(item['nome'])}** | {md(item['tipo'])} | {md(item['foco'])} | "
+            f"{md(item['acesso'])} | {md(item['auditoria'])} | {md(item['skills'])} | "
+            f"{link(site_url, 'abrir')} |"
+        )
+    add("")
+    add("## Onde ver tudo")
+    add("")
+    add(f"- **Site completo, com busca e filtros:** {SITE}")
+    add(f"- **CSV:** [plataformas.csv](plataformas.csv)")
+    add(f"- **JSON:** [plataformas.json](plataformas.json)")
+    add("- **Status dos links:** [status.json](status.json)")
+    add("- **Repositório:** " + REPO)
+    add("")
+    add("## Observações")
+    add("")
+    add("- Números de skills são informados pelas próprias plataformas e mudam com frequência.")
+    add("- `Auditoria` significa que a plataforma publica algum processo de revisão; não é garantia de segurança.")
+    add("- `Open source` indica repositório público; licenças variam por projeto.")
+    add("- MCP aparece como categoria complementar: conecta ferramentas, não substitui skills.")
+    add("- Sem afiliação com as plataformas. Links podem mudar ou sair do ar.")
+    add("")
+    add("---")
+    add("")
+    add(f"_README, CSV e site gerados a partir de `plataformas.json` · atualizado em {date.today().strftime('%d/%m/%Y')}._")
+
+    README_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    fields = [
+        "id", "nome", "tipo", "foco", "descricao", "skills", "skills_num", "acesso",
+        "open_source", "auditoria", "idiomas", "agentes", "site", "github", "docs",
+        "instalacao", "destaque", "obs",
+    ]
+    with CSV_PATH.open("w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for item in data:
+            row = {key: item.get(key, "") for key in fields}
+            row["idiomas"] = "; ".join(item.get("idiomas") or [])
+            row["agentes"] = "; ".join(item.get("agentes") or [])
+            row["destaque"] = "Sim" if item.get("destaque") else "Não"
+            writer.writerow(row)
+
+    print(f"README.md: {len(lines)} linhas")
+    print(f"plataformas.csv: {len(data)} registros")
+    print(f"Tipos: {len(tipos)} | Focos: {len(focos)} | Destaques: {len(destaques)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataformas de Skills — onde encontrar e instalar Agent Skills</title>
+<meta name="description" content="Diretório com 46 plataformas para descobrir, instalar e publicar Agent Skills (SKILL.md) para Claude Code, Codex, OpenCode, Cursor, Copilot e outros agentes.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plataformas de Skills — onde encontrar e instalar Agent Skills">
+<meta property="og:description" content="46 plataformas para descobrir, instalar e publicar Agent Skills (SKILL.md) para Claude Code, Codex, OpenCode, Cursor, Copilot e outros agentes.">
+<meta property="og:url" content="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/">
+<link rel="canonical" href="https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M20 40c0 4 3 6 8 6 6 0 9-3 9-7 0-4-3-6-8-7l-3-1c-2 0-3-1-3-3 0-2 2-3 5-3 3 0 5 1 5 4h5c0-5-3-8-10-8-6 0-10 3-10 7 0 4 3 6 8 7l3 1c3 0 4 1 4 3 0 2-2 3-5 3-4 0-6-1-6-4z' fill='%23a371f7'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --border:#30363d; --text:#e6edf3; --muted:#8b949e;
+    --accent:#a371f7; --accent2:#2f81f7; --green:#3fb950; --amber:#d29922; --red:#f85149; --blue:#79c0ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  header{padding:34px 20px 10px;max-width:1240px;margin:0 auto}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+  .updated{color:var(--muted);font-size:12px}
+  h1{margin:0 0 8px;font-size:clamp(30px,5vw,45px);line-height:1.08;letter-spacing:-.03em}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:900px;font-size:16px}
+  .note{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:8px;padding:11px 14px;color:var(--muted);font-size:13px;margin:12px 0 16px;max-width:1000px}
+  .note b{color:var(--text)}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted)}
+  .stat b{color:var(--text);font-size:15px}
+  .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+  main{max-width:1240px;margin:0 auto;padding:0 20px 60px}
+  .explainer{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+  @media(max-width:780px){.explainer{grid-template-columns:1fr}}
+  .step{background:linear-gradient(180deg,var(--panel),#12161c);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#241b36;border:1px solid #4c3575;color:#d2a8ff;font-size:12px;font-weight:700}
+  .step b{display:block;font-size:14px;margin-bottom:2px}
+  .step p{margin:0;color:var(--muted);font-size:13px}
+  .controls{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:10px;margin:18px 0 12px}
+  @media(max-width:1100px){.controls{grid-template-columns:1fr 1fr 1fr}}
+  @media(max-width:640px){.controls{grid-template-columns:1fr}}
+  input,select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;width:100%;min-width:0}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .filterbar b{color:var(--text)}
+  .filterbar button{border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;background:#21262d;color:var(--text);cursor:pointer}
+  .filterbar button:hover{border-color:#8b949e}
+  .filterbar button.on{border-color:var(--accent);color:#d2a8ff;background:#241b36}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px;font-size:13px;color:var(--muted)}
+  .quick a,.quick button{border:1px solid var(--border);border-radius:20px;padding:3px 10px;color:var(--text);background:var(--panel);cursor:pointer;font-size:13px}
+  .quick a:hover,.quick button:hover{border-color:var(--accent);text-decoration:none}
+  .quick button.on{border-color:var(--accent);background:#241b36;color:#d2a8ff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:20px;position:relative}
+  .card:hover{border-color:#484f58}
+  .card.flash{animation:flash 1.4s ease-out}
+  @keyframes flash{0%{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent)}100%{box-shadow:none}}
+  .cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .nameline{display:flex;align-items:center;gap:8px;min-width:0}
+  .cardhead h3{margin:0;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:#484f58;margin-top:5px}
+  .dot.ok{background:var(--green)} .dot.protegido{background:var(--amber)} .dot.erro{background:var(--red)}
+  .star{flex:0 0 auto;color:var(--accent);font-size:12px;border:1px solid #4c3575;background:#241b36;border-radius:20px;padding:2px 8px}
+  .desc{margin:0;color:var(--text);font-size:14px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+  .b-tipo{color:#c9d1d9;background:var(--panel2)}
+  .b-gratis{color:var(--green);border-color:#238636;background:#0f2a17}
+  .b-freemium{color:var(--amber);border-color:#9e6a03;background:#2a210e}
+  .b-pago{color:var(--red);border-color:#da3633;background:#2d1214}
+  .b-aud-sim{color:var(--green);border-color:#238636;background:#0f2a17}
+  .b-aud-parcial{color:var(--amber);border-color:#9e6a03;background:#2a210e}
+  .b-aud-nao{color:#8b949e}
+  .b-os{color:var(--blue);border-color:#1f6feb;background:#0d2a4d}
+  .b-os-parcial{color:#79c0ff;border-color:#1f6feb;background:#0d2a4d}
+  .meta{display:flex;gap:16px;margin:0;flex-wrap:wrap}
+  .meta div{display:flex;gap:5px;align-items:baseline}
+  .meta dt{color:var(--muted);font-size:12px}
+  .meta dd{margin:0;font-size:13px;color:var(--text)}
+  .agents{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .agents b{color:#c9d1d9;font-weight:600}
+  .install{display:flex;align-items:center;gap:6px;background:#0b0f14;border:1px solid var(--border);border-radius:8px;padding:6px 8px}
+  .install code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#7ee787}
+  .install button{flex:0 0 auto;border:1px solid var(--border);background:#21262d;color:var(--muted);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer}
+  .install button:hover{color:var(--text);border-color:#8b949e}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .btn{border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:12.5px;background:#21262d;color:var(--text)}
+  .btn:hover{text-decoration:none;border-color:#8b949e}
+  .btn.primary{background:#6e40c9;border-color:#8957e5;color:#fff}
+  .btn.primary:hover{background:#7c4dff}
+  .obs{margin:0;font-size:12px;color:var(--muted);opacity:.92;border-top:1px dashed #262c34;padding-top:8px}
+  .empty{padding:44px;text-align:center;color:var(--muted);grid-column:1/-1}
+  .empty button{margin-top:10px;border:1px solid var(--border);border-radius:8px;padding:7px 12px;background:#21262d;color:var(--text);cursor:pointer}
+  footer{max-width:1240px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:12.5px}
+  footer p{margin:4px 0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend .dot{margin:0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#238636;color:#fff;border-radius:8px;padding:8px 14px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <span class="kicker">Agent Skills · Diretório</span>
+    <span class="updated" id="updated">Atualizado em dez/2026</span>
+  </div>
+  <h1>Plataformas de <span>Skills</span></h1>
+  <p class="sub">Onde descobrir, instalar e publicar <strong>Agent Skills</strong> — pastas com <code>SKILL.md</code> que ensinam agentes de IA a executar tarefas específicas. Inclui marketplaces, diretórios, listas curadas, fontes oficiais, CLIs e o ecossistema MCP.</p>
+  <div class="note"><b>Skill pode executar scripts.</b> Leia o <code>SKILL.md</code>, a pasta <code>scripts/</code> e as referências antes de instalar. Selos de auditoria são informados pelas próprias plataformas e não garantem segurança. Contagens de skills mudam sem aviso — confira na fonte. <b>Sem afiliação.</b></div>
+  <div class="stats" id="stats"></div>
+  <div class="links">
+    <a href="https://github.com/Tenentedoexercitodeproplayersemjogos/plataformas-de-skills" target="_blank" rel="noopener">GitHub do projeto</a>
+    <a href="https://tenentedoexercitodeproplayersemjogos.github.io/apis-oficiais-ia/" target="_blank" rel="noopener">APIs de IA</a>
+    <a href="https://tenentedoexercitodeproplayersemjogos.github.io/modelos-ia-oficiais-gratuitos/" target="_blank" rel="noopener">Modelos grátis</a>
+    <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Especificação SKILL.md</a>
+    <a href="plataformas.json">JSON</a>
+    <a href="plataformas.csv">CSV</a>
+  </div>
+</header>
+
+<main>
+  <section class="explainer" aria-label="Como usar skills">
+    <div class="step"><span class="n">1</span><div><b>Descubra</b><p>Explore diretórios, listas curadas e os repositórios oficiais dos fornecedores.</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>Instale</b><p>Use <code>npx skills add</code>, o CLI da plataforma ou o plugin marketplace do seu agente.</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>Use</b><p>A skill fica disponível e o agente a carrega quando a tarefa combina com a descrição.</p></div></div>
+  </section>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Buscar plataforma, agente, tipo…" aria-label="Buscar">
+    <select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option></select>
+    <select id="foco" aria-label="Foco"><option value="">Todos os focos</option></select>
+    <select id="acesso" aria-label="Acesso">
+      <option value="">Acesso: todos</option>
+      <option value="Grátis">Grátis</option>
+      <option value="Freemium">Freemium</option>
+      <option value="Pago">Pago</option>
+    </select>
+    <select id="auditoria" aria-label="Auditoria">
+      <option value="">Auditoria: todas</option>
+      <option value="Sim">Com auditoria</option>
+      <option value="Parcial">Auditoria parcial</option>
+      <option value="Não">Sem auditoria</option>
+    </select>
+    <select id="sort" aria-label="Ordenar">
+      <option value="az">Nome (A–Z)</option>
+      <option value="za">Nome (Z–A)</option>
+      <option value="skills">Mais skills</option>
+      <option value="free">Grátis primeiro</option>
+      <option value="aud">Auditoria primeiro</option>
+    </select>
+  </div>
+
+  <div class="filterbar" id="filtro" aria-live="polite"></div>
+  <div class="quick">
+    <span>Atalhos:</span>
+    <button type="button" data-destaque="1" id="btnDestaque">★ Destaques</button>
+    <a href="?q=clawhub">ClawHub</a>
+    <a href="?q=anthropic">Anthropic</a>
+    <a href="?q=openai">OpenAI</a>
+    <a href="?tipo=MCP">MCP</a>
+    <a href="?tipo=Lista+curada">Listas curadas</a>
+    <a href="?tipo=Fonte+oficial">Fontes oficiais</a>
+  </div>
+  <div class="grid" id="grid"></div>
+  <noscript><p class="empty">Ative o JavaScript para ver os cartões e usar a busca. Os dados completos estão em <a href="plataformas.json">plataformas.json</a> e <a href="plataformas.csv">plataformas.csv</a>.</p></noscript>
+</main>
+
+<footer>
+  <p><span id="footUpdated"></span> · Dados públicos, sem afiliados. Fontes: sites e repositórios oficiais de cada plataforma.</p>
+  <p>Uma <b>skill</b> é uma pasta com instruções (<code>SKILL.md</code>); <b>MCP</b> é um protocolo para conectar ferramentas e dados. Os dois se complementam — MCP não substitui uma skill.</p>
+  <div class="legend" aria-label="Legenda de status dos links">
+    <span><i class="dot ok"></i> link ok</span>
+    <span><i class="dot protegido"></i> protegido (login/bloqueio)</span>
+    <span><i class="dot erro"></i> erro</span>
+    <span><i class="dot"></i> não verificado</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let DATA = [], STATUS = null, view = [], destaqueOnly = false, didScroll = false;
+const initialHash = location.hash;
+
+const FREE_ORDER = { 'Grátis': 0, 'Freemium': 1, 'Pago': 2 };
+const AUD_ORDER = { 'Sim': 0, 'Parcial': 1, 'Não': 2 };
+const ACCESS_CLASS = { 'Grátis': 'b-gratis', 'Freemium': 'b-freemium', 'Pago': 'b-pago' };
+const AUD_CLASS = { 'Sim': 'b-aud-sim', 'Parcial': 'b-aud-parcial', 'Não': 'b-aud-nao' };
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function parseSkills(s){
+  if (!s) return 0;
+  const t = String(s).toLowerCase().replace(/\./g,'').replace(',', '.');
+  const m = t.match(/([\d.]+)\s*(mi|mil|k|m)?/);
+  if (!m) return 0;
+  let n = parseFloat(m[1]);
+  if (m[2] === 'mi' || m[2] === 'm') n *= 1000000;
+  else if (m[2] === 'mil' || m[2] === 'k') n *= 1000;
+  return isNaN(n) ? 0 : n;
+}
+function statusOf(id){
+  const r = STATUS && STATUS.resultados && STATUS.resultados[id];
+  if (!r) return '';
+  const vals = Object.values(r).map(x => x && x.estado).filter(Boolean);
+  if (vals.includes('erro')) return 'erro';
+  if (vals.includes('protegido')) return 'protegido';
+  if (vals.includes('ok')) return 'ok';
+  return '';
+}
+function uniqueSorted(key){
+  return [...new Set(DATA.map(x => x[key]).filter(Boolean))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+}
+function fillSelect(id, values){
+  for (const v of values){
+    const o = document.createElement('option');
+    o.value = v; o.textContent = v; $(id).appendChild(o);
+  }
+}
+async function load(){
+  const [d, s] = await Promise.allSettled([
+    fetch('plataformas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('status.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  ]);
+  DATA = d.status === 'fulfilled' ? d.value : [];
+  STATUS = s.status === 'fulfilled' ? s.value : null;
+  if (!DATA.length){
+    $('grid').innerHTML = '<div class="empty">Não foi possível carregar <code>plataformas.json</code>. Abra o site pelo GitHub Pages ou rode um servidor local na pasta.</div>';
+    return;
+  }
+  buildStats();
+  fillSelect('tipo', uniqueSorted('tipo'));
+  fillSelect('foco', uniqueSorted('foco'));
+  bind();
+  readParams();
+  apply();
+  if (initialHash && !didScroll){
+    const el = document.getElementById(initialHash.slice(1));
+    if (el){ el.scrollIntoView({block:'start'}); el.classList.add('flash'); didScroll = true; }
+  }
+}
+function buildStats(){
+  const tipos = new Set(DATA.map(x => x.tipo)).size;
+  const gratis = DATA.filter(x => x.acesso === 'Grátis').length;
+  const os = DATA.filter(x => x.open_source === 'Sim').length;
+  const aud = DATA.filter(x => x.auditoria === 'Sim' || x.auditoria === 'Parcial').length;
+  const dest = DATA.filter(x => x.destaque).length;
+  $('stats').innerHTML = [
+    `<span class="stat"><b>${DATA.length}</b> plataformas</span>`,
+    `<span class="stat"><b>${tipos}</b> tipos</span>`,
+    `<span class="stat"><b>${gratis}</b> grátis</span>`,
+    `<span class="stat"><b>${os}</b> open source</span>`,
+    `<span class="stat"><b>${aud}</b> com auditoria</span>`,
+    `<span class="stat"><b>${dest}</b> destaques</span>`
+  ].join('');
+  const when = STATUS && STATUS.verificado_em ? new Date(STATUS.verificado_em) : null;
+  if (when && !isNaN(when)){
+    const fmt = when.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric'});
+    $('updated').textContent = 'Links verificados em ' + fmt;
+    $('footUpdated').textContent = 'Links verificados em ' + fmt;
+  }
+}
+function bind(){
+  $('q').addEventListener('input', apply);
+  for (const id of ['tipo','foco','acesso','auditoria','sort']) $(id).addEventListener('change', apply);
+  $('btnDestaque').addEventListener('click', () => { destaqueOnly = !destaqueOnly; apply(); });
+  $('filtro').addEventListener('click', e => {
+    if (e.target && e.target.id === 'limpar'){ clearFilters(); }
+  });
+  $('grid').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-copy]');
+    if (!btn) return;
+    copyText(btn.getAttribute('data-copy'), btn);
+  });
+}
+function readParams(){
+  const qs = new URLSearchParams(location.search);
+  for (const id of ['q','tipo','foco','acesso','auditoria','sort']){
+    if (qs.has(id)) $(id).value = qs.get(id);
+  }
+  destaqueOnly = qs.get('destaque') === '1';
+}
+function syncParams(){
+  const qs = new URLSearchParams();
+  for (const id of ['q','tipo','foco','acesso','auditoria','sort']){
+    if ($(id).value) qs.set(id, $(id).value);
+  }
+  if (destaqueOnly) qs.set('destaque','1');
+  const url = (qs.toString() ? '?' + qs.toString() : location.pathname) + location.hash;
+  try { history.replaceState(null, '', url); } catch(e){}
+}
+function clearFilters(){
+  $('q').value = ''; $('tipo').value = ''; $('foco').value = '';
+  $('acesso').value = ''; $('auditoria').value = ''; $('sort').value = 'az';
+  destaqueOnly = false;
+  apply();
+}
+function apply(){
+  const q = $('q').value.trim().toLowerCase();
+  view = DATA.filter(p =>
+    (!q || [p.nome,p.id,p.descricao,p.tipo,p.foco,p.obs,(p.agentes||[]).join(' '),(p.idiomas||[]).join(' ')].join(' ').toLowerCase().includes(q)) &&
+    (!$('tipo').value || p.tipo === $('tipo').value) &&
+    (!$('foco').value || p.foco === $('foco').value) &&
+    (!$('acesso').value || p.acesso === $('acesso').value) &&
+    (!$('auditoria').value || p.auditoria === $('auditoria').value) &&
+    (!destaqueOnly || p.destaque)
+  );
+  const mode = $('sort').value;
+  view.sort((x,y) =>
+    mode === 'za' ? y.nome.localeCompare(x.nome,'pt-BR') :
+    mode === 'skills' ? parseSkills(y.skills) - parseSkills(x.skills) || x.nome.localeCompare(y.nome,'pt-BR') :
+    mode === 'free' ? (FREE_ORDER[x.acesso] ?? 9) - (FREE_ORDER[y.acesso] ?? 9) || x.nome.localeCompare(y.nome,'pt-BR') :
+    mode === 'aud' ? (AUD_ORDER[x.auditoria] ?? 9) - (AUD_ORDER[y.auditoria] ?? 9) || x.nome.localeCompare(y.nome,'pt-BR') :
+    x.nome.localeCompare(y.nome,'pt-BR')
+  );
+  render();
+  renderFilterbar();
+  syncParams();
+  $('btnDestaque').classList.toggle('on', destaqueOnly);
+}
+function renderFilterbar(){
+  const active = [];
+  if ($('q').value.trim()) active.push('busca: “' + esc($('q').value.trim()) + '”');
+  for (const id of ['tipo','foco','acesso','auditoria']){
+    if ($(id).value) active.push(esc($(id).value));
+  }
+  if (destaqueOnly) active.push('★ destaques');
+  $('filtro').innerHTML =
+    `<span><b>${view.length}</b> de <b>${DATA.length}</b> plataformas</span>` +
+    (active.length ? `<span>· ${active.join(' · ')}</span>` : '<span>· sem filtros</span>') +
+    (active.length ? '<button type="button" id="limpar">Limpar filtros</button>' : '');
+}
+function render(){
+  if (!view.length){
+    $('grid').innerHTML = '<div class="empty">Nenhuma plataforma encontrada com esses filtros.<br><button type="button" id="vazioLimpar">Limpar filtros</button></div>';
+    const b = $('vazioLimpar');
+    if (b) b.addEventListener('click', clearFilters);
+    return;
+  }
+  $('grid').innerHTML = view.map(card).join('');
+}
+function card(p){
+  const st = statusOf(p.id);
+  const agents = (p.agentes || []);
+  const langs = (p.idiomas || []).join(', ');
+  const links = [];
+  if (p.site) links.push(`<a class="btn primary" href="${esc(p.site)}" target="_blank" rel="noopener">Abrir site ↗</a>`);
+  if (p.github && p.github !== p.site) links.push(`<a class="btn" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>`);
+  if (p.docs && p.docs !== p.site && p.docs !== p.github) links.push(`<a class="btn" href="${esc(p.docs)}" target="_blank" rel="noopener">Docs</a>`);
+  return `
+  <article class="card" id="p-${esc(p.id)}">
+    <div class="cardhead">
+      <div class="nameline"><i class="dot ${st}" title="${st ? 'status: ' + st : 'não verificado'}"></i><h3>${esc(p.nome)}</h3></div>
+      ${p.destaque ? '<span class="star">★ destaque</span>' : ''}
+    </div>
+    <p class="desc">${esc(p.descricao)}</p>
+    <div class="badges">
+      <span class="badge b-tipo">${esc(p.tipo)}</span>
+      <span class="badge ${ACCESS_CLASS[p.acesso] || ''}">${esc(p.acesso)}</span>
+      <span class="badge ${AUD_CLASS[p.auditoria] || ''}">${p.auditoria === 'Sim' ? 'Auditado' : p.auditoria === 'Parcial' ? 'Auditoria parcial' : 'Sem auditoria'}</span>
+      ${p.open_source === 'Sim' ? '<span class="badge b-os">Open source</span>' : p.open_source === 'Parcial' ? '<span class="badge b-os-parcial">Parcialmente aberto</span>' : ''}
+    </div>
+    <dl class="meta">
+      <div><dt>Skills</dt><dd>${esc(p.skills || '—')}</dd></div>
+      <div><dt>Idiomas</dt><dd>${esc(langs || '—')}</dd></div>
+      <div><dt>Foco</dt><dd>${esc(p.foco)}</dd></div>
+    </dl>
+    <p class="agents"><b>Agentes:</b> ${agents.length ? agents.map(esc).join(' · ') : '—'}</p>
+    ${p.instalacao ? `<div class="install"><code title="${esc(p.instalacao)}">${esc(p.instalacao)}</code><button type="button" data-copy="${esc(p.instalacao)}" aria-label="Copiar comando de instalação">copiar</button></div>` : ''}
+    <div class="actions">${links.join('')}</div>
+    <p class="obs">${esc(p.obs)}</p>
+  </article>`;
+}
+function copyText(text, btn){
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = 'copiado!';
+    const t = $('toast'); t.textContent = 'Comando copiado para a área de transferência.'; t.classList.add('show');
+    setTimeout(() => { btn.textContent = old; t.classList.remove('show'); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e){}
+  document.body.removeChild(ta);
+}
+load();
+</script>
+</body>
+</html>
