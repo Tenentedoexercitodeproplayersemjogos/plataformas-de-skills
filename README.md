@@ -25,7 +25,7 @@ Uma skill é uma pasta com um arquivo `SKILL.md` (frontmatter `name` e `descript
 
 ## Catálogo de skills importadas
 
-Além do diretório de plataformas, o site inclui um catálogo com **25.728 skills únicas** importadas de fontes públicas. Foram coletados **29.653 registros brutos** e removidas **3.925 duplicatas** (mesmo repositório + nome, mesma URL ou mesmo nome + descrição).
+Além do diretório de plataformas, o site inclui um catálogo com **25.565 skills únicas** importadas de fontes públicas. Foram coletados **28.898 registros brutos** e removidas **3.333 duplicatas** (mesmo repositório + nome, mesma URL ou mesmo nome + descrição).
 
 - **Catálogo com busca e filtros:** https://tenentedoexercitodeproplayersemjogos.github.io/plataformas-de-skills/skills.html
 - **JSON completo:** [data/skills.json](data/skills.json)
@@ -34,28 +34,27 @@ Além do diretório de plataformas, o site inclui um catálogo com **25.728 skil
 
 | Fonte | Registros brutos |
 |---|---:|
-| **skills.sh** | 19.946 |
-| **Skillstore** | 7.951 |
+| **skills.sh** | 19.937 |
+| **Skillstore** | 7.958 |
 | **ClaudSkills** | 1.003 |
-| **mdskills.ai** | 753 |
 
-**Acesso no catálogo:** **25.728** grátis.
+**Acesso no catálogo:** **25.565** grátis.
 
 **Nenhuma skill foi marcada como paga** pelas fontes importadas nesta rodada. Se alguma for marcada, o importador consulta o repositório oficial e distingue “Pago” de “Grátis no repo oficial”.
 
 | Categoria | Skills |
 |---|---:|
-| **Desenvolvimento** | 20.133 |
-| **Produtividade** | 847 |
-| **Dados** | 762 |
-| **Pesquisa** | 646 |
-| **DevOps** | 564 |
-| **Design** | 504 |
-| **Segurança** | 432 |
+| **Desenvolvimento** | 20.228 |
+| **Produtividade** | 824 |
+| **Dados** | 713 |
+| **Pesquisa** | 649 |
+| **DevOps** | 558 |
+| **Design** | 495 |
+| **Segurança** | 442 |
 | **Geral** | 392 |
-| **Documentação** | 345 |
-| **Comunicação** | 239 |
-| **Escrita** | 217 |
+| **Documentação** | 352 |
+| **Comunicação** | 248 |
+| **Escrita** | 202 |
 | **Engenharia** | 145 |
 
 **Acesso pago:** quando uma plataforma marca uma skill como paga, o importador consulta o repositório oficial no GitHub. Se o repositório for público, a skill é classificada como **Grátis no repo oficial** — a plataforma ainda pode cobrar por instalação, auditoria ou conveniência. Se o repositório não for público, permanece como **Pago**.
