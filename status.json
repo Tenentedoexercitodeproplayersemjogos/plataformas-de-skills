@@ -1,17 +1,17 @@
 {
-  "verificado_em": "2026-12-12T21:34:52-03:00",
+  "verificado_em": "2026-12-15T02:58:58+00:00",
   "resumo": {
-    "ok": 116,
-    "protegido": 2,
-    "erro": 0
+    "ok": 113,
+    "protegido": 4,
+    "erro": 1
   },
   "resultados": {
     "skills-sh": {
-      "https://github.com/vercel-labs/skills": {
-        "url": "https://github.com/vercel-labs/skills",
+      "https://skills.sh/docs": {
+        "url": "https://skills.sh/docs",
         "http": 200,
         "estado": "ok",
-        "final": "https://github.com/vercel-labs/skills"
+        "final": "https://www.skills.sh/docs"
       },
       "https://skills.sh": {
         "url": "https://skills.sh",
@@ -19,20 +19,14 @@
         "estado": "ok",
         "final": "https://www.skills.sh/"
       },
-      "https://skills.sh/docs": {
-        "url": "https://skills.sh/docs",
+      "https://github.com/vercel-labs/skills": {
+        "url": "https://github.com/vercel-labs/skills",
         "http": 200,
         "estado": "ok",
-        "final": "https://www.skills.sh/docs"
+        "final": "https://github.com/vercel-labs/skills"
       }
     },
     "clawhub": {
-      "https://github.com/openclaw/openclaw": {
-        "url": "https://github.com/openclaw/openclaw",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/openclaw/openclaw"
-      },
       "https://docs.openclaw.ai/clawhub": {
         "url": "https://docs.openclaw.ai/clawhub",
         "http": 200,
@@ -44,20 +38,26 @@
         "http": 200,
         "estado": "ok",
         "final": "https://clawhub.ai/"
+      },
+      "https://github.com/openclaw/openclaw": {
+        "url": "https://github.com/openclaw/openclaw",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/openclaw/openclaw"
       }
     },
     "skillsmp": {
-      "https://skillsmp.com/pt": {
-        "url": "https://skillsmp.com/pt",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://skillsmp.com/pt"
-      },
       "https://skillsmp.com": {
         "url": "https://skillsmp.com",
         "http": 200,
         "estado": "ok",
         "final": "https://skillsmp.com/"
+      },
+      "https://skillsmp.com/pt": {
+        "url": "https://skillsmp.com/pt",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://skillsmp.com/pt"
       }
     },
     "skillsdirectory": {
@@ -117,17 +117,17 @@
       }
     },
     "skillhub": {
-      "https://www.skillhub.club": {
-        "url": "https://www.skillhub.club",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://www.skillhub.club/"
-      },
       "https://www.skillhub.club/docs": {
         "url": "https://www.skillhub.club/docs",
         "http": 200,
         "estado": "ok",
         "final": "https://www.skillhub.club/docs"
+      },
+      "https://www.skillhub.club": {
+        "url": "https://www.skillhub.club",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://www.skillhub.club/"
       }
     },
     "agentskillshub-top": {
@@ -167,51 +167,51 @@
       },
       "https://skillx.sh": {
         "url": "https://skillx.sh",
-        "http": 200,
-        "estado": "ok",
+        "http": 500,
+        "estado": "erro",
         "final": "https://skillx.sh/"
       }
     },
     "skillstore": {
-      "https://skillstore.io/pt": {
-        "url": "https://skillstore.io/pt",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://skillstore.io/pt"
-      },
       "https://skillstore.io/pt/security": {
         "url": "https://skillstore.io/pt/security",
         "http": 200,
         "estado": "ok",
         "final": "https://skillstore.io/pt/security"
+      },
+      "https://skillstore.io/pt": {
+        "url": "https://skillstore.io/pt",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://skillstore.io/pt"
       }
     },
     "buildwithclaude": {
-      "https://github.com/davepoon/buildwithclaude": {
-        "url": "https://github.com/davepoon/buildwithclaude",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/davepoon/buildwithclaude"
-      },
       "https://buildwithclaude.com": {
         "url": "https://buildwithclaude.com",
         "http": 200,
         "estado": "ok",
         "final": "https://buildwithclaude.com/"
+      },
+      "https://github.com/davepoon/buildwithclaude": {
+        "url": "https://github.com/davepoon/buildwithclaude",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/davepoon/buildwithclaude"
       }
     },
     "pm-skills": {
-      "https://github.com/phuryn/pm-skills": {
-        "url": "https://github.com/phuryn/pm-skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/phuryn/pm-skills"
-      },
       "https://github.com/phuryn/pm-skills#readme": {
         "url": "https://github.com/phuryn/pm-skills#readme",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/phuryn/pm-skills#readme"
+      },
+      "https://github.com/phuryn/pm-skills": {
+        "url": "https://github.com/phuryn/pm-skills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/phuryn/pm-skills"
       }
     },
     "kilo-marketplace": {
@@ -229,31 +229,31 @@
       }
     },
     "binance-skills-hub": {
-      "https://github.com/binance/binance-skills-hub": {
-        "url": "https://github.com/binance/binance-skills-hub",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/binance/binance-skills-hub"
-      },
       "https://github.com/binance/binance-skills-hub#readme": {
         "url": "https://github.com/binance/binance-skills-hub#readme",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/binance/binance-skills-hub#readme"
+      },
+      "https://github.com/binance/binance-skills-hub": {
+        "url": "https://github.com/binance/binance-skills-hub",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/binance/binance-skills-hub"
       }
     },
     "power-platform-skills": {
-      "https://github.com/microsoft/power-platform-skills": {
-        "url": "https://github.com/microsoft/power-platform-skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/microsoft/power-platform-skills"
-      },
       "https://github.com/microsoft/power-platform-skills#readme": {
         "url": "https://github.com/microsoft/power-platform-skills#readme",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/microsoft/power-platform-skills#readme"
+      },
+      "https://github.com/microsoft/power-platform-skills": {
+        "url": "https://github.com/microsoft/power-platform-skills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/microsoft/power-platform-skills"
       }
     },
     "specterops-skills": {
@@ -271,17 +271,17 @@
       }
     },
     "n-skills": {
-      "https://github.com/numman-ali/n-skills#readme": {
-        "url": "https://github.com/numman-ali/n-skills#readme",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/numman-ali/n-skills#readme"
-      },
       "https://github.com/numman-ali/n-skills": {
         "url": "https://github.com/numman-ali/n-skills",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/numman-ali/n-skills"
+      },
+      "https://github.com/numman-ali/n-skills#readme": {
+        "url": "https://github.com/numman-ali/n-skills#readme",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/numman-ali/n-skills#readme"
       }
     },
     "tons-of-skills": {
@@ -319,31 +319,31 @@
       }
     },
     "awesome-claude-skills": {
-      "https://github.com/ComposioHQ/awesome-claude-skills": {
-        "url": "https://github.com/ComposioHQ/awesome-claude-skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/ComposioHQ/awesome-claude-skills"
-      },
       "https://github.com/ComposioHQ/awesome-claude-skills#readme": {
         "url": "https://github.com/ComposioHQ/awesome-claude-skills#readme",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/ComposioHQ/awesome-claude-skills#readme"
+      },
+      "https://github.com/ComposioHQ/awesome-claude-skills": {
+        "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/ComposioHQ/awesome-claude-skills"
       }
     },
     "awesome-agent-skills": {
-      "https://github.com/VoltAgent/awesome-agent-skills": {
-        "url": "https://github.com/VoltAgent/awesome-agent-skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/VoltAgent/awesome-agent-skills"
-      },
       "https://github.com/VoltAgent/awesome-agent-skills#readme": {
         "url": "https://github.com/VoltAgent/awesome-agent-skills#readme",
         "http": 200,
         "estado": "ok",
-        "final": "https://github.com/VoltAgent/awesome-agent-skills#readme"
+        "final": "https://github.com/VoltAgent/claude-code-skills#readme"
+      },
+      "https://github.com/VoltAgent/awesome-agent-skills": {
+        "url": "https://github.com/VoltAgent/awesome-agent-skills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/VoltAgent/claude-code-skills"
       }
     },
     "awesome-openclaw-skills": {
@@ -367,17 +367,17 @@
         "estado": "ok",
         "final": "https://awesome-copilot.github.com/"
       },
-      "https://github.com/github/awesome-copilot": {
-        "url": "https://github.com/github/awesome-copilot",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/github/awesome-copilot"
-      },
       "https://awesome-copilot.github.com/learning-hub": {
         "url": "https://awesome-copilot.github.com/learning-hub",
         "http": 200,
         "estado": "ok",
         "final": "https://awesome-copilot.github.com/learning-hub/"
+      },
+      "https://github.com/github/awesome-copilot": {
+        "url": "https://github.com/github/awesome-copilot",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/github/awesome-copilot"
       }
     },
     "agentic-awesome-skills": {
@@ -395,45 +395,45 @@
       }
     },
     "awesome-codex-skills": {
-      "https://github.com/composio-community/awesome-codex-skills#readme": {
-        "url": "https://github.com/composio-community/awesome-codex-skills#readme",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/composio-community/awesome-codex-skills#readme"
-      },
       "https://github.com/composio-community/awesome-codex-skills": {
         "url": "https://github.com/composio-community/awesome-codex-skills",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/composio-community/awesome-codex-skills"
+      },
+      "https://github.com/composio-community/awesome-codex-skills#readme": {
+        "url": "https://github.com/composio-community/awesome-codex-skills#readme",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/composio-community/awesome-codex-skills#readme"
       }
     },
     "anthropic-skills": {
-      "https://github.com/anthropics/skills": {
-        "url": "https://github.com/anthropics/skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/anthropics/skills"
-      },
       "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview": {
         "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
         "http": 200,
         "estado": "ok",
         "final": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+      },
+      "https://github.com/anthropics/skills": {
+        "url": "https://github.com/anthropics/skills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/anthropics/skills"
       }
     },
     "openai-skills": {
-      "https://github.com/openai/skills": {
-        "url": "https://github.com/openai/skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/openai/skills"
-      },
       "https://learn.chatgpt.com/docs/build-skills": {
         "url": "https://learn.chatgpt.com/docs/build-skills",
         "http": 200,
         "estado": "ok",
         "final": "https://learn.chatgpt.com/docs/build-skills"
+      },
+      "https://github.com/openai/skills": {
+        "url": "https://github.com/openai/skills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/openai/skills"
       }
     },
     "microsoft-skills": {
@@ -451,17 +451,17 @@
       }
     },
     "agentskills-io": {
-      "https://github.com/agentskills/agentskills": {
-        "url": "https://github.com/agentskills/agentskills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/agentskills/agentskills"
-      },
       "https://agentskills.io/specification": {
         "url": "https://agentskills.io/specification",
         "http": 200,
         "estado": "ok",
         "final": "https://agentskills.io/specification"
+      },
+      "https://github.com/agentskills/agentskills": {
+        "url": "https://github.com/agentskills/agentskills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/agentskills/agentskills"
       },
       "https://agentskills.io": {
         "url": "https://agentskills.io",
@@ -511,31 +511,31 @@
       }
     },
     "openskills": {
-      "https://github.com/numman-ali/openskills": {
-        "url": "https://github.com/numman-ali/openskills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/numman-ali/openskills"
-      },
       "https://github.com/numman-ali/openskills#readme": {
         "url": "https://github.com/numman-ali/openskills#readme",
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/numman-ali/openskills#readme"
+      },
+      "https://github.com/numman-ali/openskills": {
+        "url": "https://github.com/numman-ali/openskills",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/numman-ali/openskills"
       }
     },
     "skillsgate": {
-      "https://github.com/skillsgate/skillsgate": {
-        "url": "https://github.com/skillsgate/skillsgate",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/skillsgate/skillsgate"
-      },
       "https://skillsgate.ai": {
         "url": "https://skillsgate.ai",
         "http": 200,
         "estado": "ok",
         "final": "https://skillsgate.ai/"
+      },
+      "https://github.com/skillsgate/skillsgate": {
+        "url": "https://github.com/skillsgate/skillsgate",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/skillsgate/skillsgate"
       }
     },
     "github-topics": {
@@ -559,6 +559,12 @@
       }
     },
     "mcp-registry": {
+      "https://registry.modelcontextprotocol.io": {
+        "url": "https://registry.modelcontextprotocol.io",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://registry.modelcontextprotocol.io/"
+      },
       "https://github.com/modelcontextprotocol/registry": {
         "url": "https://github.com/modelcontextprotocol/registry",
         "http": 200,
@@ -570,12 +576,6 @@
         "http": 200,
         "estado": "ok",
         "final": "https://github.com/modelcontextprotocol/registry/tree/main/docs"
-      },
-      "https://registry.modelcontextprotocol.io": {
-        "url": "https://registry.modelcontextprotocol.io",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://registry.modelcontextprotocol.io/"
       }
     },
     "smithery": {
@@ -635,12 +635,6 @@
       }
     },
     "docker-mcp": {
-      "https://github.com/docker/mcp-registry": {
-        "url": "https://github.com/docker/mcp-registry",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://github.com/docker/mcp-registry"
-      },
       "https://hub.docker.com/mcp": {
         "url": "https://hub.docker.com/mcp",
         "http": 200,
@@ -652,6 +646,12 @@
         "http": 200,
         "estado": "ok",
         "final": "https://hub.docker.com/mcp/explore"
+      },
+      "https://github.com/docker/mcp-registry": {
+        "url": "https://github.com/docker/mcp-registry",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://github.com/docker/mcp-registry"
       }
     },
     "awesome-mcp": {
@@ -699,31 +699,31 @@
       }
     },
     "agenticskills": {
-      "https://agenticskills.io/learn": {
-        "url": "https://agenticskills.io/learn",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://agenticskills.io/learn"
-      },
       "https://agenticskills.io/": {
         "url": "https://agenticskills.io/",
         "http": 200,
         "estado": "ok",
         "final": "https://agenticskills.io/"
+      },
+      "https://agenticskills.io/learn": {
+        "url": "https://agenticskills.io/learn",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://agenticskills.io/learn"
       }
     },
     "mdskills": {
-      "https://www.mdskills.ai/pt/docs/install-skills": {
-        "url": "https://www.mdskills.ai/pt/docs/install-skills",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://www.mdskills.ai/pt/docs/install-skills"
-      },
       "https://www.mdskills.ai/": {
         "url": "https://www.mdskills.ai/",
-        "http": 200,
-        "estado": "ok",
+        "http": 429,
+        "estado": "protegido",
         "final": "https://www.mdskills.ai/"
+      },
+      "https://www.mdskills.ai/pt/docs/install-skills": {
+        "url": "https://www.mdskills.ai/pt/docs/install-skills",
+        "http": 429,
+        "estado": "protegido",
+        "final": "https://www.mdskills.ai/pt/docs/install-skills"
       }
     },
     "awesomeskill-ai": {
@@ -783,17 +783,17 @@
       }
     },
     "agensi": {
-      "https://www.agensi.io/agents": {
-        "url": "https://www.agensi.io/agents",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://www.agensi.io/agents"
-      },
       "https://www.agensi.io/learn/getting-started": {
         "url": "https://www.agensi.io/learn/getting-started",
         "http": 200,
         "estado": "ok",
         "final": "https://www.agensi.io/learn/getting-started"
+      },
+      "https://www.agensi.io/agents": {
+        "url": "https://www.agensi.io/agents",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://www.agensi.io/agents"
       }
     },
     "skillsmk": {
@@ -811,12 +811,6 @@
       }
     },
     "linkly-ai": {
-      "https://linkly.ai/": {
-        "url": "https://linkly.ai/",
-        "http": 200,
-        "estado": "ok",
-        "final": "https://linkly.ai/"
-      },
       "https://github.com/LinklyAI/linkly-ai-skills": {
         "url": "https://github.com/LinklyAI/linkly-ai-skills",
         "http": 200,
@@ -828,6 +822,12 @@
         "http": 200,
         "estado": "ok",
         "final": "https://linkly.ai/docs/en/introduction"
+      },
+      "https://linkly.ai/": {
+        "url": "https://linkly.ai/",
+        "http": 200,
+        "estado": "ok",
+        "final": "https://linkly.ai/"
       }
     }
   }

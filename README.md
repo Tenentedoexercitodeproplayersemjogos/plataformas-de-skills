@@ -250,4 +250,4 @@ Nenhuma plataforma 100% paga nesta curadoria. As opções com cobrança estão n
 
 ---
 
-_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 13/12/2026._
+_README, CSV e site gerados a partir de `plataformas.json` e `data/import-report.json` · atualizado em 15/12/2026._
